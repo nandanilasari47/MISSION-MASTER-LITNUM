@@ -1,0 +1,2454 @@
+<!DOCTYPE html>
+<html lang="id" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MISSION MASTER LITNUM — Media Pembelajaran Interaktif SMP Kelas 7</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & Space Grotesk -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Space Grotesk', 'sans-serif'],
+          },
+          colors: {
+            cyber: {
+              bg: '#070B19',
+              card: 'rgba(15, 23, 42, 0.78)',
+              border: 'rgba(56, 189, 248, 0.25)',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Custom Futuristic Styles & Animations */
+    body {
+      background-color: #070B19;
+      background-image:
+        radial-gradient(circle at 15% 15%, rgba(6, 182, 212, 0.14) 0%, transparent 40%),
+        radial-gradient(circle at 85% 20%, rgba(168, 85, 247, 0.14) 0%, transparent 42%),
+        radial-gradient(circle at 50% 90%, rgba(16, 185, 129, 0.10) 0%, transparent 45%),
+        linear-gradient(rgba(148, 163, 184, 0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(148, 163, 184, 0.04) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 100% 100%, 36px 36px, 36px 36px;
+      color: #F8FAFC;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    .glass-panel {
+      background: rgba(15, 23, 42, 0.76);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(148, 163, 184, 0.16);
+      box-shadow: 0 12px 35px -10px rgba(0, 0, 0, 0.65);
+    }
+
+    .glass-card-hover {
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease, border-color 0.25s ease;
+    }
+    .glass-card-hover:hover {
+      transform: translateY(-3px);
+      border-color: rgba(34, 211, 238, 0.5);
+      box-shadow: 0 14px 36px -8px rgba(6, 182, 212, 0.25);
+    }
+
+    .neon-glow-cyan {
+      box-shadow: 0 0 22px rgba(6, 182, 212, 0.35), inset 0 0 12px rgba(6, 182, 212, 0.12);
+    }
+    .neon-glow-emerald {
+      box-shadow: 0 0 22px rgba(16, 185, 129, 0.35), inset 0 0 12px rgba(16, 185, 129, 0.12);
+    }
+    .neon-glow-purple {
+      box-shadow: 0 0 22px rgba(168, 85, 247, 0.35), inset 0 0 12px rgba(168, 85, 247, 0.12);
+    }
+
+    @keyframes pulseGlow {
+      0%, 100% { box-shadow: 0 0 16px rgba(34, 211, 238, 0.35); }
+      50% { box-shadow: 0 0 30px rgba(34, 211, 238, 0.7); }
+    }
+    .animate-mission-active {
+      animation: pulseGlow 2.4s infinite ease-in-out;
+    }
+
+    @keyframes popIn {
+      0% { opacity: 0; transform: scale(0.94) translateY(8px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    .animate-pop-in {
+      animation: popIn 0.32s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes shakeWrong {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-6px); }
+      40% { transform: translateX(6px); }
+      60% { transform: translateX(-4px); }
+      80% { transform: translateX(4px); }
+    }
+    .animate-shake {
+      animation: shakeWrong 0.38s ease-in-out;
+    }
+
+    @keyframes scoreBump {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.28); color: #34D399; }
+      100% { transform: scale(1); }
+    }
+    .animate-score-bump {
+      animation: scoreBump 0.45s ease-out;
+    }
+
+    @keyframes energyDrop {
+      0% { transform: scale(1); }
+      40% { transform: scale(1.25) rotate(-6deg); color: #F87171; }
+      100% { transform: scale(1); }
+    }
+    .animate-energy-drop {
+      animation: energyDrop 0.45s ease-out;
+    }
+
+    @keyframes flowDash {
+      to { stroke-dashoffset: -24; }
+    }
+    .path-animated {
+      stroke-dasharray: 6 6;
+      animation: flowDash 1s linear infinite;
+    }
+
+    /* Confetti Canvas Overlay */
+    #confetti-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 60;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0B1120;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #334155;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #475569;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-cyan-500/30 selection:text-cyan-200">
+  <!-- Confetti Canvas -->
+  <canvas id="confetti-canvas"></canvas>
+
+  <!-- TOP HUD (Displayed during active gameplay: Map, Mission, Mission Result) -->
+  <header id="game-hud" class="hidden sticky top-0 z-40 border-b border-slate-800/80 bg-slate-950/85 backdrop-blur-xl">
+    <div class="max-w-6xl mx-auto px-3 sm:px-6 py-2.5">
+      <div class="flex flex-wrap items-center justify-between gap-2 sm:gap-4">
+        <!-- Brand & Student Mini Info -->
+        <div class="flex items-center gap-2.5">
+          <button onclick="confirmGoHome()" title="Kembali ke Home" class="flex items-center gap-2 px-2.5 py-1.5 rounded-xl bg-slate-900/90 hover:bg-slate-800 border border-slate-700/80 text-xs font-semibold text-slate-300 transition">
+            <span>🏠</span>
+            <span class="hidden sm:inline">HOME</span>
+          </button>
+          <div class="leading-tight">
+            <div class="text-xs font-bold tracking-wider text-cyan-400 font-display">MISSION MASTER</div>
+            <div id="hud-student-info" class="text-[11px] text-slate-400 truncate max-w-[140px] sm:max-w-[220px]">Peserta • Kelas</div>
+          </div>
+        </div>
+
+        <!-- Core Telemetry Metrics -->
+        <div class="flex flex-wrap items-center gap-2 sm:gap-3 ml-auto">
+          <!-- TOTAL SCORE -->
+          <div class="px-2.5 py-1 rounded-xl bg-slate-900/90 border border-cyan-500/30 text-center min-w-[68px]">
+            <div class="text-[9px] font-bold tracking-wider text-slate-400 uppercase">TOTAL SCORE</div>
+            <div id="hud-score" class="text-sm sm:text-base font-extrabold text-cyan-300 font-display">0</div>
+          </div>
+
+          <!-- MISSION -->
+          <div class="px-2.5 py-1 rounded-xl bg-slate-900/90 border border-purple-500/30 text-center min-w-[62px]">
+            <div class="text-[9px] font-bold tracking-wider text-slate-400 uppercase">MISSION</div>
+            <div id="hud-mission" class="text-sm sm:text-base font-extrabold text-purple-300 font-display">1/2</div>
+          </div>
+
+          <!-- QUESTION -->
+          <div class="px-2.5 py-1 rounded-xl bg-slate-900/90 border border-slate-700/80 text-center min-w-[68px]">
+            <div class="text-[9px] font-bold tracking-wider text-slate-400 uppercase">QUESTION</div>
+            <div id="hud-question" class="text-sm sm:text-base font-extrabold text-slate-100 font-display">0/20</div>
+          </div>
+
+          <!-- ACCURACY -->
+          <div class="px-2.5 py-1 rounded-xl bg-slate-900/90 border border-emerald-500/30 text-center min-w-[68px]">
+            <div class="text-[9px] font-bold tracking-wider text-slate-400 uppercase">ACCURACY</div>
+            <div id="hud-accuracy" class="text-sm sm:text-base font-extrabold text-emerald-300 font-display">0%</div>
+          </div>
+
+          <!-- ENERGY -->
+          <div class="px-2.5 py-1 rounded-xl bg-slate-900/90 border border-rose-500/30 text-center">
+            <div class="text-[9px] font-bold tracking-wider text-slate-400 uppercase">ENERGY</div>
+            <div id="hud-energy" class="text-xs sm:text-sm tracking-tighter leading-5">❤️❤️❤️❤️❤️</div>
+          </div>
+
+          <!-- SOUND TOGGLE -->
+          <button onclick="toggleSound()" class="sound-toggle-btn px-2.5 py-1.5 rounded-xl bg-slate-900/90 hover:bg-slate-800 border border-slate-700 text-xs font-bold text-slate-200 transition flex items-center gap-1.5" aria-label="Toggle Sound">
+            <span class="sound-icon">🔇</span>
+            <span class="sound-label hidden md:inline">SOUND OFF</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN APPLICATION CONTAINER -->
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 py-6 sm:py-10">
+
+    <!-- =========================================================
+         VIEW 1: HOME SCREEN (HALAMAN PEMBUKA)
+         ========================================================= -->
+    <section id="view-home" class="animate-pop-in">
+      <!-- Top Bar on Home -->
+      <div class="flex items-center justify-between mb-8 sm:mb-12">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-slate-900/80 border border-cyan-500/30 text-xs font-semibold text-cyan-300">
+          <span class="w-2 h-2 rounded-full bg-cyan-400 animate-ping"></span>
+          <span>SMART CLASSROOM EDITION • SMP KELAS 7</span>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <button onclick="toggleSound()" class="sound-toggle-btn px-3 py-2 rounded-xl bg-slate-900/90 hover:bg-slate-800 border border-slate-700/80 text-xs font-bold text-slate-200 transition flex items-center gap-1.5">
+            <span class="sound-icon">🔇</span>
+            <span class="sound-label">SOUND OFF</span>
+          </button>
+          <button onclick="openTeacherLogin()" class="px-3.5 py-2 rounded-xl bg-slate-900/90 hover:bg-purple-950/60 border border-purple-500/40 text-xs sm:text-sm font-bold text-purple-200 transition flex items-center gap-1.5 shadow-lg">
+            <span>👩‍🏫</span>
+            <span>MODE GURU</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Hero Card -->
+      <div class="glass-panel rounded-3xl p-6 sm:p-12 text-center relative overflow-hidden border border-cyan-500/25">
+        <!-- Decorative Glow Orbs -->
+        <div class="absolute -top-24 -left-24 w-64 h-64 bg-cyan-500/15 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute -bottom-24 -right-24 w-64 h-64 bg-purple-500/15 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="relative z-10 max-w-3xl mx-auto">
+          <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-gradient-to-r from-cyan-500/20 to-purple-500/20 border border-cyan-400/30 text-cyan-200 text-xs sm:text-sm font-bold tracking-widest uppercase mb-5">
+            <span>⚡ LITNUM • LITERASI & NUMERASI</span>
+          </div>
+
+          <h1 class="font-display text-4xl sm:text-6xl md:text-7xl font-extrabold tracking-tight text-transparent bg-clip-text bg-gradient-to-r from-white via-cyan-200 to-emerald-300 drop-shadow-sm mb-4">
+            MISSION MASTER
+          </h1>
+
+          <p class="text-lg sm:text-2xl font-semibold text-cyan-300/95 mb-3">
+            “Taklukkan Tantangan. Kuasai Materi.”
+          </p>
+
+          <p class="text-sm sm:text-base text-slate-300 max-w-2xl mx-auto leading-relaxed mb-8">
+            Selamat datang di arena tantangan akademik futuristik! Selesaikan <strong class="text-white">2 Misi Utama (20 Tantangan Kontekstual)</strong> seputar Literasi dan Numerasi kehidupan sehari-hari untuk meraih gelar <span class="text-amber-300 font-semibold">LEGENDARY MASTER</span>.
+          </p>
+
+          <!-- Action Buttons -->
+          <div class="flex flex-col sm:flex-row items-center justify-center gap-4 mb-10">
+            <button onclick="openStudentModal()" class="w-full sm:w-auto px-8 py-4 rounded-2xl bg-gradient-to-r from-cyan-500 via-sky-500 to-emerald-500 hover:from-cyan-400 hover:to-emerald-400 text-slate-950 font-extrabold text-base sm:text-lg tracking-wide shadow-lg shadow-cyan-500/30 transition transform hover:scale-[1.02] active:scale-[0.99] cursor-pointer">
+              🚀 MULAI MISI
+            </button>
+
+            <button onclick="openModal('modal-instructions')" class="w-full sm:w-auto px-7 py-4 rounded-2xl bg-slate-900/90 hover:bg-slate-800 border border-slate-600/80 text-slate-100 font-bold text-base sm:text-lg transition cursor-pointer">
+              ℹ PETUNJUK
+            </button>
+          </div>
+
+          <!-- Feature Highlights Grid -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 text-left">
+            <div class="p-4 rounded-2xl bg-slate-900/70 border border-slate-800">
+              <div class="text-2xl mb-1.5">📖</div>
+              <div class="font-bold text-sm text-cyan-300">MISSION 01: LITERASI</div>
+              <p class="text-xs text-slate-400 mt-1">10 tantangan membaca kritis, infografis, literasi digital, & analisis teks kontekstual.</p>
+            </div>
+            <div class="p-4 rounded-2xl bg-slate-900/70 border border-slate-800">
+              <div class="text-2xl mb-1.5">🧮</div>
+              <div class="font-bold text-sm text-emerald-300">MISSION 02: NUMERASI</div>
+              <p class="text-xs text-slate-400 mt-1">10 tantangan pemecahan masalah diskon, perbandingan, skala, suhu, & data nyata.</p>
+            </div>
+            <div class="p-4 rounded-2xl bg-slate-900/70 border border-slate-800">
+              <div class="text-2xl mb-1.5">🏆</div>
+              <div class="font-bold text-sm text-amber-300">BADGE & RANKING</div>
+              <p class="text-xs text-slate-400 mt-1">Kumpulkan XP, raih badge eksklusif, dan ukir namamu di rekap papan kelas guru.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         VIEW 2: PETA MISI (MISSION MAP)
+         ========================================================= -->
+    <section id="view-map" class="hidden animate-pop-in">
+      <div class="text-center max-w-2xl mx-auto mb-8">
+        <span class="inline-block px-3.5 py-1 rounded-full bg-cyan-500/15 border border-cyan-400/30 text-cyan-300 text-xs font-bold tracking-wider uppercase mb-2">
+          MISSION CONTROL MAP
+        </span>
+        <h2 class="font-display text-2xl sm:text-4xl font-extrabold text-white mb-2">
+          Peta Perjalanan Misi
+        </h2>
+        <p id="map-subtitle" class="text-sm sm:text-base text-slate-300">
+          Challenge accepted! Selesaikan Mission 01 terlebih dahulu untuk membuka gerbang Mission 02.
+        </p>
+      </div>
+
+      <!-- Vertical Connected Journey Map -->
+      <div class="max-w-xl mx-auto relative flex flex-col items-center">
+        <!-- MISSION 1 CARD -->
+        <div id="map-card-1" class="w-full glass-panel rounded-3xl p-6 sm:p-7 border-2 transition-all relative z-10">
+          <div class="flex items-start justify-between gap-4">
+            <div class="flex items-center gap-3.5">
+              <div id="map-icon-1" class="w-14 h-14 rounded-2xl bg-cyan-500/20 border border-cyan-400/40 flex items-center justify-center text-2xl shrink-0">
+                🚩
+              </div>
+              <div>
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="text-xs font-extrabold tracking-widest text-cyan-400 uppercase">MISSION 01</span>
+                  <span id="map-status-badge-1" class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-cyan-500/20 text-cyan-200 border border-cyan-400/30">
+                    AKTIF • SIAP DITEMPUH
+                  </span>
+                </div>
+                <h3 class="font-display text-xl sm:text-2xl font-extrabold text-white mt-1">
+                  LITERASI — “STARTER”
+                </h3>
+                <p class="text-xs sm:text-sm text-slate-300 mt-1">
+                  Detektif Informasi & Teks Kontekstual • 10 Tantangan (Maks. 50 Poin)
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-5 pt-4 border-t border-slate-800 flex flex-wrap items-center justify-between gap-3">
+            <div id="map-m1-meta" class="text-xs text-slate-400">
+              Reward Badge: <span class="text-cyan-300 font-semibold">🚀 MASTER LITERASI</span>
+            </div>
+            <button id="btn-start-m1" onclick="startMission(1)" class="w-full sm:w-auto px-6 py-3 rounded-xl bg-gradient-to-r from-cyan-500 to-sky-500 hover:from-cyan-400 hover:to-sky-400 text-slate-950 font-extrabold text-sm shadow-lg shadow-cyan-500/25 transition cursor-pointer">
+              MULAI MISSION 01 🚀
+            </button>
+          </div>
+        </div>
+
+        <!-- CONNECTING PATH LINE -->
+        <div class="h-16 flex flex-col items-center justify-center relative z-0">
+          <svg width="24" height="64" viewBox="0 0 24 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <line id="map-connector-line" x1="12" y1="0" x2="12" y2="64" stroke="#334155" stroke-width="4" stroke-linecap="round" />
+          </svg>
+        </div>
+
+        <!-- MISSION 2 CARD -->
+        <div id="map-card-2" class="w-full glass-panel rounded-3xl p-6 sm:p-7 border-2 border-slate-800 transition-all relative z-10">
+          <div class="flex items-start justify-between gap-4">
+            <div class="flex items-center gap-3.5">
+              <div id="map-icon-2" class="w-14 h-14 rounded-2xl bg-slate-800/90 border border-slate-700 flex items-center justify-center text-2xl shrink-0">
+                🔒
+              </div>
+              <div>
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="text-xs font-extrabold tracking-widest text-purple-400 uppercase">MISSION 02</span>
+                  <span id="map-status-badge-2" class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-slate-800 text-slate-400 border border-slate-700">
+                    TERKUNCI
+                  </span>
+                </div>
+                <h3 class="font-display text-xl sm:text-2xl font-extrabold text-white mt-1">
+                  NUMERASI — “FINAL CHALLENGE”
+                </h3>
+                <p class="text-xs sm:text-sm text-slate-300 mt-1">
+                  Arsitek Logika & Pemecahan Masalah • 10 Tantangan (Maks. 50 Poin)
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-5 pt-4 border-t border-slate-800 flex flex-wrap items-center justify-between gap-3">
+            <div id="map-m2-meta" class="text-xs text-slate-400">
+              Reward Badge: <span class="text-amber-300 font-semibold">🏅 MASTER NUMERASI</span>
+            </div>
+            <button id="btn-start-m2" onclick="startMission(2)" disabled class="w-full sm:w-auto px-6 py-3 rounded-xl bg-slate-800 text-slate-500 font-extrabold text-sm border border-slate-700 cursor-not-allowed transition">
+              🔒 SELESAIKAN M1 DULU
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         VIEW 3: MISSION SCREEN (LAYAR SOAL & TANTANGAN)
+         ========================================================= -->
+    <section id="view-mission" class="hidden animate-pop-in">
+      <div class="max-w-3xl mx-auto">
+        <!-- Mission Header Card -->
+        <div class="glass-panel rounded-2xl p-4 sm:p-5 mb-5 border border-cyan-500/25">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <div>
+              <div id="q-mission-title" class="font-display text-base sm:text-lg font-extrabold text-cyan-300 uppercase tracking-wide">
+                MISSION 01 — LITERASI
+              </div>
+              <div id="q-mission-subtitle" class="text-xs text-slate-400 font-medium">
+                “STARTER” • <span id="q-microcopy" class="text-emerald-300 font-semibold">Think smart!</span>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-2">
+              <span id="q-difficulty-badge" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
+                Mudah
+              </span>
+              <span id="q-type-badge" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-purple-500/20 text-purple-200 border border-purple-500/30">
+                Pilihan Ganda
+              </span>
+            </div>
+          </div>
+
+          <!-- Progress Bar within Mission -->
+          <div class="flex items-center justify-between text-xs font-bold text-slate-300 mb-1.5">
+            <span id="q-progress-label">Progress: Soal 1/10</span>
+            <span id="q-progress-percent">10%</span>
+          </div>
+          <div class="w-full h-2.5 bg-slate-900 rounded-full overflow-hidden border border-slate-800">
+            <div id="q-progress-bar" class="h-full bg-gradient-to-r from-cyan-400 to-emerald-400 transition-all duration-300" style="width: 10%"></div>
+          </div>
+        </div>
+
+        <!-- Question Card -->
+        <div id="question-card" class="glass-panel rounded-3xl p-5 sm:p-8 border border-slate-700/80">
+          <div class="flex items-center justify-between gap-2 mb-4">
+            <span id="q-challenge-number" class="px-3 py-1 rounded-lg bg-cyan-500/15 border border-cyan-400/30 text-cyan-300 font-display text-xs sm:text-sm font-extrabold tracking-wider">
+              CHALLENGE #01
+            </span>
+            <span class="text-xs text-slate-400 font-semibold">+5 POINT / +5 XP</span>
+          </div>
+
+          <!-- Stimulus Box (Optional contextual reading / infographic / table) -->
+          <div id="q-stimulus-box" class="hidden mb-5 p-4 sm:p-5 rounded-2xl bg-slate-900/90 border-l-4 border-cyan-400 text-slate-200 text-sm sm:text-base leading-relaxed">
+          </div>
+
+          <!-- Main Question Prompt -->
+          <h3 id="q-prompt" class="text-base sm:text-xl font-bold text-white leading-snug mb-6">
+            Pertanyaan akan muncul di sini...
+          </h3>
+
+          <!-- Dynamic Interactive Answer Area -->
+          <div id="q-answer-area" class="space-y-3">
+          </div>
+
+          <!-- Validation Warning Inline -->
+          <div id="q-inline-warning" class="hidden mt-4 p-3 rounded-xl bg-amber-500/15 border border-amber-400/40 text-amber-200 text-xs sm:text-sm font-semibold">
+            ⚠️ Silakan pilih atau isi jawabanmu terlebih dahulu sebelum menekan SUBMIT ANSWER!
+          </div>
+
+          <!-- Submit Button -->
+          <div id="q-submit-wrapper" class="mt-6 pt-5 border-t border-slate-800 flex justify-end">
+            <button id="btn-submit-answer" onclick="submitCurrentAnswer()" class="w-full sm:w-auto px-8 py-3.5 rounded-2xl bg-gradient-to-r from-cyan-500 to-emerald-500 hover:from-cyan-400 hover:to-emerald-400 text-slate-950 font-extrabold text-sm sm:text-base tracking-wide shadow-lg shadow-cyan-500/25 transition cursor-pointer">
+              SUBMIT ANSWER ✓
+            </button>
+          </div>
+
+          <!-- Immediate Feedback Panel (Shown after Submit) -->
+          <div id="q-feedback-panel" class="hidden mt-6 pt-6 border-t border-slate-800 animate-pop-in">
+            <div id="feedback-banner" class="p-4 sm:p-5 rounded-2xl border mb-4">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-1">
+                <div id="feedback-title" class="font-display text-lg sm:text-xl font-extrabold">
+                  🎉 CORRECT!
+                </div>
+                <div id="feedback-xp" class="px-3 py-1 rounded-full text-xs sm:text-sm font-extrabold">
+                  +5 POINT / +5 XP
+                </div>
+              </div>
+              <p id="feedback-subtitle" class="text-sm font-medium">
+                Jawabanmu tepat!
+              </p>
+            </div>
+
+            <!-- Zero Energy Friendly Notice -->
+            <div id="zero-energy-notice" class="hidden mb-4 p-3.5 rounded-2xl bg-rose-500/15 border border-rose-400/40 text-rose-200 text-xs sm:text-sm font-semibold flex items-center gap-2.5">
+              <span class="text-lg">💔</span>
+              <span>Energy-mu habis untuk sementara, tetapi perjalananmu tetap bisa dilanjutkan!</span>
+            </div>
+
+            <!-- Correct Answer & Explanation Box -->
+            <div id="feedback-explanation-box" class="p-4 rounded-2xl bg-slate-900/90 border border-slate-700/90 space-y-2 text-sm mb-5">
+              <div id="feedback-correct-answer" class="font-bold text-emerald-300"></div>
+              <div id="feedback-explanation-text" class="text-slate-300 leading-relaxed"></div>
+            </div>
+
+            <div class="flex justify-end">
+              <button id="btn-next-question" onclick="nextQuestion()" class="w-full sm:w-auto px-7 py-3.5 rounded-2xl bg-gradient-to-r from-purple-500 to-cyan-500 hover:from-purple-400 hover:to-cyan-400 text-slate-950 font-extrabold text-sm sm:text-base transition shadow-lg cursor-pointer">
+                LANJUT SOAL →
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         VIEW 4: MISSION COMPLETE RESULT (PER MISSION)
+         ========================================================= -->
+    <section id="view-mission-result" class="hidden animate-pop-in">
+      <div class="max-w-xl mx-auto glass-panel rounded-3xl p-6 sm:p-10 text-center border border-emerald-500/30 neon-glow-emerald">
+        <div class="inline-block px-4 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 text-xs font-extrabold tracking-widest uppercase mb-3">
+          STAGE CLEARED
+        </div>
+
+        <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-white mb-2">
+          MISSION COMPLETE! 🎯
+        </h2>
+        <p id="mr-subtitle" class="text-sm sm:text-base text-slate-300 mb-6">
+          Luar biasa! Kamu telah menaklukkan tantangan Mission 01.
+        </p>
+
+        <!-- Earned Badge Highlight -->
+        <div class="p-5 rounded-2xl bg-gradient-to-br from-slate-900 via-slate-900 to-cyan-950/50 border border-cyan-400/40 mb-6">
+          <div class="text-xs font-bold tracking-wider text-cyan-300 uppercase mb-1">BADGE ACHIEVEMENT UNLOCKED</div>
+          <div id="mr-badge" class="font-display text-2xl sm:text-3xl font-extrabold text-amber-300">
+            🚀 MASTER LITERASI
+          </div>
+        </div>
+
+        <!-- Mission Stats Grid -->
+        <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 mb-7 text-center">
+          <div class="p-3.5 rounded-2xl bg-slate-900/90 border border-slate-800">
+            <div class="text-[11px] text-slate-400 font-bold uppercase">Benar</div>
+            <div id="mr-correct" class="text-xl font-extrabold text-emerald-400 font-display mt-0.5">0</div>
+          </div>
+          <div class="p-3.5 rounded-2xl bg-slate-900/90 border border-slate-800">
+            <div class="text-[11px] text-slate-400 font-bold uppercase">Salah</div>
+            <div id="mr-wrong" class="text-xl font-extrabold text-rose-400 font-display mt-0.5">0</div>
+          </div>
+          <div class="p-3.5 rounded-2xl bg-slate-900/90 border border-slate-800">
+            <div class="text-[11px] text-slate-400 font-bold uppercase">Poin Mission</div>
+            <div id="mr-mission-points" class="text-xl font-extrabold text-cyan-300 font-display mt-0.5">0</div>
+          </div>
+          <div class="p-3.5 rounded-2xl bg-slate-900/90 border border-slate-800 col-span-1 sm:col-span-1">
+            <div class="text-[11px] text-slate-400 font-bold uppercase">Total Poin</div>
+            <div id="mr-total-points" class="text-xl font-extrabold text-purple-300 font-display mt-0.5">0</div>
+          </div>
+          <div class="p-3.5 rounded-2xl bg-slate-900/90 border border-slate-800 col-span-1 sm:col-span-2">
+            <div class="text-[11px] text-slate-400 font-bold uppercase">Accuracy Keseluruhan</div>
+            <div id="mr-accuracy" class="text-xl font-extrabold text-amber-300 font-display mt-0.5">0%</div>
+          </div>
+        </div>
+
+        <button id="btn-continue-mission" onclick="continueAfterMission()" class="w-full py-4 rounded-2xl bg-gradient-to-r from-cyan-500 via-sky-500 to-emerald-500 hover:from-cyan-400 hover:to-emerald-400 text-slate-950 font-extrabold text-base tracking-wide shadow-lg shadow-cyan-500/25 transition cursor-pointer">
+          CONTINUE MISSION →
+        </button>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         VIEW 5: FINAL RESULT (🏆 MISSION MASTER RESULT)
+         ========================================================= -->
+    <section id="view-final-result" class="hidden animate-pop-in">
+      <div class="max-w-3xl mx-auto">
+        <div class="glass-panel rounded-3xl p-6 sm:p-10 border border-amber-400/35 neon-glow-purple relative overflow-hidden">
+          <div class="text-center mb-8">
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-amber-500/20 border border-amber-400/40 text-amber-300 text-xs font-extrabold tracking-widest uppercase mb-3">
+              <span>🎉 YOU DID IT! • MISSION COMPLETE!</span>
+            </div>
+            <h2 class="font-display text-3xl sm:text-5xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-amber-200 via-white to-cyan-300">
+              🏆 MISSION MASTER RESULT
+            </h2>
+          </div>
+
+          <!-- Rank / Gelar Card -->
+          <div class="p-5 sm:p-6 rounded-2xl bg-gradient-to-r from-cyan-950/70 via-slate-900 to-purple-950/70 border border-cyan-400/40 text-center mb-6">
+            <div class="text-xs font-bold tracking-widest text-slate-300 uppercase mb-1">PREDIKAT / GELAR PENCAPAIAN</div>
+            <div id="final-rank-title" class="font-display text-2xl sm:text-4xl font-extrabold text-amber-300 mb-2">
+              🏆 LEGENDARY MASTER
+            </div>
+            <p id="final-rank-message" class="text-xs sm:text-sm text-cyan-200">
+              Luar biasa! Penguasaan Literasi dan Numerasimu sangat mengagumkan!
+            </p>
+          </div>
+
+          <!-- Student Identity & Score Summary Grid -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
+            <!-- Student Identity -->
+            <div class="p-5 rounded-2xl bg-slate-900/90 border border-slate-800 space-y-2.5 text-sm">
+              <div class="text-xs font-extrabold tracking-wider text-cyan-400 uppercase mb-2">IDENTITAS PESERTA</div>
+              <div class="flex justify-between border-b border-slate-800/80 pb-1.5">
+                <span class="text-slate-400">Nama:</span>
+                <span id="final-name" class="font-bold text-white text-right">-</span>
+              </div>
+              <div class="flex justify-between border-b border-slate-800/80 pb-1.5">
+                <span class="text-slate-400">Kelas:</span>
+                <span id="final-class" class="font-bold text-cyan-300">-</span>
+              </div>
+              <div class="flex justify-between border-b border-slate-800/80 pb-1.5">
+                <span class="text-slate-400">Absen:</span>
+                <span id="final-absen" class="font-bold text-white">-</span>
+              </div>
+              <div class="flex justify-between">
+                <span class="text-slate-400">Total Mission:</span>
+                <span class="font-bold text-emerald-400">2/2 Selesai ✓</span>
+              </div>
+            </div>
+
+            <!-- Score Breakdown -->
+            <div class="p-5 rounded-2xl bg-slate-900/90 border border-slate-800 space-y-2.5 text-sm">
+              <div class="text-xs font-extrabold tracking-wider text-purple-400 uppercase mb-2">STATISTIK MISI</div>
+              <div class="flex justify-between border-b border-slate-800/80 pb-1.5">
+                <span class="text-slate-400">Total Soal:</span>
+                <span class="font-bold text-white">20 Soal</span>
+              </div>
+              <div class="flex justify-between border-b border-slate-800/80 pb-1.5">
+                <span class="text-slate-400">Jawaban Benar / Salah:</span>
+                <span><strong id="final-correct" class="text-emerald-400">0</strong> Benar • <strong id="final-wrong" class="text-rose-400">0</strong> Salah</span>
+              </div>
+              <div class="flex justify-between border-b border-slate-800/80 pb-1.5">
+                <span class="text-slate-400">Total Poin:</span>
+                <span id="final-score" class="font-extrabold text-cyan-300 text-base">0 / 100</span>
+              </div>
+              <div class="flex justify-between">
+                <span class="text-slate-400">Accuracy:</span>
+                <span id="final-accuracy" class="font-extrabold text-amber-300 text-base">0%</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Badges Collection -->
+          <div class="p-4 rounded-2xl bg-slate-900/80 border border-slate-800 mb-7">
+            <div class="text-xs font-extrabold tracking-wider text-slate-400 uppercase text-center mb-3">BADGE YANG DIRAIH</div>
+            <div class="flex flex-wrap items-center justify-center gap-2.5">
+              <span class="px-3.5 py-2 rounded-xl bg-amber-500/15 border border-amber-400/40 text-amber-200 text-xs sm:text-sm font-extrabold">
+                🏆 MISSION MASTER
+              </span>
+              <span class="px-3.5 py-2 rounded-xl bg-cyan-500/15 border border-cyan-400/40 text-cyan-200 text-xs sm:text-sm font-extrabold">
+                🚀 MASTER LITERASI
+              </span>
+              <span class="px-3.5 py-2 rounded-xl bg-emerald-500/15 border border-emerald-400/40 text-emerald-200 text-xs sm:text-sm font-extrabold">
+                🏅 MASTER NUMERASI
+              </span>
+            </div>
+          </div>
+
+          <div class="text-center text-xs text-emerald-400/90 font-medium mb-6">
+            ✓ Hasil permainanmu telah otomatis tersimpan ke dalam sistem rekap kelas.
+          </div>
+
+          <!-- Action Buttons -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <button onclick="replayGame()" class="px-5 py-3.5 rounded-2xl bg-gradient-to-r from-cyan-500 to-emerald-500 hover:from-cyan-400 hover:to-emerald-400 text-slate-950 font-extrabold text-sm transition cursor-pointer">
+              🔄 MAIN LAGI
+            </button>
+            <button onclick="toggleDetailedReview()" class="px-5 py-3.5 rounded-2xl bg-purple-600/30 hover:bg-purple-600/45 border border-purple-400/40 text-purple-100 font-extrabold text-sm transition cursor-pointer">
+              📊 LIHAT HASIL
+            </button>
+            <button onclick="goHome()" class="px-5 py-3.5 rounded-2xl bg-slate-800 hover:bg-slate-700 border border-slate-600 text-slate-100 font-extrabold text-sm transition cursor-pointer">
+              🏠 KEMBALI KE HOME
+            </button>
+          </div>
+        </div>
+
+        <!-- Collapsible Detailed Review Section (Toggled by "📊 LIHAT HASIL") -->
+        <div id="final-review-section" class="hidden mt-6 glass-panel rounded-3xl p-6 sm:p-8 border border-slate-700/80 animate-pop-in">
+          <div class="flex items-center justify-between mb-5">
+            <h3 class="font-display text-xl font-extrabold text-white">
+              📊 Rincian Jawaban & Pembahasan (20 Soal)
+            </h3>
+            <button onclick="toggleDetailedReview()" class="text-xs font-bold text-slate-400 hover:text-white px-3 py-1.5 rounded-lg bg-slate-800">
+              Tutup ✕
+            </button>
+          </div>
+          <div id="final-review-list" class="space-y-4">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         VIEW 6: TEACHER DASHBOARD (👩‍🏫 DASHBOARD GURU)
+         ========================================================= -->
+    <section id="view-teacher" class="hidden animate-pop-in">
+      <!-- Header -->
+      <div class="flex flex-wrap items-center justify-between gap-4 mb-6">
+        <div>
+          <div class="text-xs font-bold tracking-widest text-purple-400 uppercase">ADMINISTRATOR PANEL</div>
+          <h2 class="font-display text-2xl sm:text-4xl font-extrabold text-white">
+            👩‍🏫 TEACHER DASHBOARD
+          </h2>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2.5">
+          <button onclick="exportResultsCSV()" class="px-4 py-2.5 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-400/40 text-emerald-200 text-xs sm:text-sm font-bold transition cursor-pointer">
+            📥 EXPORT CSV
+          </button>
+          <button onclick="openModal('modal-reset-confirm')" class="px-4 py-2.5 rounded-xl bg-rose-500/20 hover:bg-rose-500/30 border border-rose-400/40 text-rose-200 text-xs sm:text-sm font-bold transition cursor-pointer">
+            🗑️ RESET SEMUA DATA
+          </button>
+          <button onclick="goHome()" class="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600 text-slate-100 text-xs sm:text-sm font-bold transition cursor-pointer">
+            🏠 KELUAR MODE GURU
+          </button>
+        </div>
+      </div>
+
+      <!-- 4 Summary Cards -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 mb-6">
+        <div class="glass-panel rounded-2xl p-4 sm:p-5 border border-cyan-500/25">
+          <div class="text-xs font-bold text-slate-400 uppercase">TOTAL PESERTA</div>
+          <div id="td-total-students" class="font-display text-2xl sm:text-3xl font-extrabold text-cyan-300 mt-1">0</div>
+        </div>
+        <div class="glass-panel rounded-2xl p-4 sm:p-5 border border-purple-500/25">
+          <div class="text-xs font-bold text-slate-400 uppercase">RATA-RATA SKOR</div>
+          <div id="td-avg-score" class="font-display text-2xl sm:text-3xl font-extrabold text-purple-300 mt-1">0</div>
+        </div>
+        <div class="glass-panel rounded-2xl p-4 sm:p-5 border border-emerald-500/25">
+          <div class="text-xs font-bold text-slate-400 uppercase">RATA-RATA ACCURACY</div>
+          <div id="td-avg-accuracy" class="font-display text-2xl sm:text-3xl font-extrabold text-emerald-300 mt-1">0%</div>
+        </div>
+        <div class="glass-panel rounded-2xl p-4 sm:p-5 border border-amber-500/25">
+          <div class="text-xs font-bold text-slate-400 uppercase">TOTAL MISSION SELESAI</div>
+          <div id="td-total-missions" class="font-display text-2xl sm:text-3xl font-extrabold text-amber-300 mt-1">0</div>
+        </div>
+      </div>
+
+      <!-- Filter, Search & Sort Controls -->
+      <div class="glass-panel rounded-2xl p-4 mb-5 border border-slate-800">
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <!-- Search -->
+          <div>
+            <label class="block text-[11px] font-bold text-slate-400 uppercase mb-1">Cari Peserta</label>
+            <input id="td-search" type="text" oninput="renderTeacherTable()" placeholder="Ketik nama atau nomor absen..." class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-cyan-400" />
+          </div>
+
+          <!-- Filter Class -->
+          <div>
+            <label class="block text-[11px] font-bold text-slate-400 uppercase mb-1">Filter Kelas</label>
+            <select id="td-filter-class" onchange="renderTeacherTable()" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-sm text-white focus:outline-none focus:border-cyan-400">
+              <option value="ALL">Semua Kelas (7.1 – 7.11)</option>
+              <option value="7.1">Kelas 7.1</option>
+              <option value="7.2">Kelas 7.2</option>
+              <option value="7.3">Kelas 7.3</option>
+              <option value="7.4">Kelas 7.4</option>
+              <option value="7.5">Kelas 7.5</option>
+              <option value="7.6">Kelas 7.6</option>
+              <option value="7.7">Kelas 7.7</option>
+              <option value="7.8">Kelas 7.8</option>
+              <option value="7.9">Kelas 7.9</option>
+              <option value="7.10">Kelas 7.10</option>
+              <option value="7.11">Kelas 7.11</option>
+            </select>
+          </div>
+
+          <!-- Sort -->
+          <div>
+            <label class="block text-[11px] font-bold text-slate-400 uppercase mb-1">Urutkan Berdasarkan</label>
+            <select id="td-sort" onchange="renderTeacherTable()" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-sm text-white focus:outline-none focus:border-cyan-400">
+              <option value="newest">Terbaru Selesai</option>
+              <option value="score-desc">Skor Tertinggi → Terendah</option>
+              <option value="score-asc">Skor Terendah → Tertinggi</option>
+              <option value="acc-desc">Accuracy Tertinggi → Terendah</option>
+              <option value="acc-asc">Accuracy Terendah → Tertinggi</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- Results Table -->
+      <div class="glass-panel rounded-2xl border border-slate-800 overflow-hidden">
+        <div class="p-3 bg-slate-900/70 border-b border-slate-800 text-xs text-slate-400 flex items-center justify-between">
+          <span>💡 Klik pada <strong>Nama Peserta</strong> untuk melihat detail pencapaian misi.</span>
+          <span id="td-showing-count" class="font-semibold text-slate-300">0 data</span>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="bg-slate-900/95 border-b border-slate-800 text-[11px] font-extrabold text-slate-300 uppercase tracking-wider">
+                <th class="py-3.5 px-4">No</th>
+                <th class="py-3.5 px-4">Nama</th>
+                <th class="py-3.5 px-4">Kelas</th>
+                <th class="py-3.5 px-4">Absen</th>
+                <th class="py-3.5 px-4">Skor</th>
+                <th class="py-3.5 px-4">Benar</th>
+                <th class="py-3.5 px-4">Salah</th>
+                <th class="py-3.5 px-4">Accuracy</th>
+                <th class="py-3.5 px-4">Mission</th>
+              </tr>
+            </thead>
+            <tbody id="td-table-body" class="divide-y divide-slate-800/70 text-sm">
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =========================================================
+       MODALS
+       ========================================================= -->
+
+  <!-- MODAL 1: PETUNJUK PERMAINAN -->
+  <div id="modal-instructions" class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="glass-panel rounded-3xl max-w-lg w-full p-6 sm:p-8 border border-cyan-500/30 animate-pop-in max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between mb-4">
+        <h3 class="font-display text-xl sm:text-2xl font-extrabold text-cyan-300">ℹ PETUNJUK MISI</h3>
+        <button onclick="closeModal('modal-instructions')" class="w-8 h-8 rounded-full bg-slate-800 hover:bg-slate-700 text-slate-300 flex items-center justify-center font-bold">✕</button>
+      </div>
+
+      <div class="space-y-4 text-sm text-slate-300 leading-relaxed">
+        <div class="p-3.5 rounded-2xl bg-slate-900/80 border border-slate-800">
+          <div class="font-bold text-white mb-1">🎯 1. Struktur 2 Mission Utama</div>
+          <p>Permainan terdiri dari <strong>Mission 01 (Literasi)</strong> dan <strong>Mission 02 (Numerasi)</strong>. Masing-masing berisi 10 soal kontekstual SMP Kelas 7 (total 20 soal). Selesaikan M1 untuk membuka M2.</p>
+        </div>
+
+        <div class="p-3.5 rounded-2xl bg-slate-900/80 border border-slate-800">
+          <div class="font-bold text-emerald-300 mb-1">⚡ 2. Sistem Poin & XP</div>
+          <p>Setiap jawaban benar bernilai <strong>+5 Poin (+5 XP)</strong>. Jawaban salah bernilai <strong>0 Poin</strong> dan disertai pembahasan singkat agar kamu langsung paham.</p>
+        </div>
+
+        <div class="p-3.5 rounded-2xl bg-slate-900/80 border border-slate-800">
+          <div class="font-bold text-rose-300 mb-1">❤️ 3. Sistem Energy</div>
+          <p>Kamu dibekali <strong>5 Energy (❤️❤️❤️❤️❤️)</strong>. Jika salah menjawab, energy berkurang 1. Tenang saja—meski energy mencapai 0, kamu tetap dapat melanjutkan misi sampai selesai!</p>
+        </div>
+
+        <div class="p-3.5 rounded-2xl bg-slate-900/80 border border-slate-800">
+          <div class="font-bold text-amber-300 mb-1">🏆 4. Badge & Gelar Akhir</div>
+          <p>Raih badge <strong>🚀 MASTER LITERASI</strong>, <strong>🏅 MASTER NUMERASI</strong>, dan gelar kehormatan sesuai tingkat akurasimu di akhir permainan.</p>
+        </div>
+      </div>
+
+      <button onclick="closeModal('modal-instructions')" class="mt-6 w-full py-3.5 rounded-2xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-extrabold text-sm transition cursor-pointer">
+        SIAP MENJALANKAN MISI!
+      </button>
+    </div>
+  </div>
+
+  <!-- MODAL 2: INPUT DATA PESERTA -->
+  <div id="modal-student-form" class="hidden fixed inset-0 z-50 bg-slate-950/85 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="glass-panel rounded-3xl max-w-md w-full p-6 sm:p-8 border border-cyan-500/35 animate-pop-in">
+      <div class="flex items-center justify-between mb-2">
+        <span class="text-xs font-extrabold tracking-widest text-cyan-400 uppercase">REGISTRASI AGEN MISI</span>
+        <button onclick="closeModal('modal-student-form')" class="w-8 h-8 rounded-full bg-slate-800 hover:bg-slate-700 text-slate-300 flex items-center justify-center font-bold">✕</button>
+      </div>
+      <h3 class="font-display text-2xl font-extrabold text-white mb-5">Identitas Peserta Didik</h3>
+
+      <form id="student-form" onsubmit="handleStartMissionSubmit(event)" class="space-y-4">
+        <div>
+          <label for="input-nama" class="block text-xs font-bold text-slate-300 uppercase mb-1.5">Nama Peserta Didik <span class="text-rose-400">*</span></label>
+          <input id="input-nama" type="text" placeholder="Masukkan nama lengkapmu..." class="w-full px-4 py-3 rounded-xl bg-slate-900 border border-slate-700 text-white placeholder-slate-500 text-sm focus:outline-none focus:border-cyan-400" />
+        </div>
+
+        <div>
+          <label for="input-kelas" class="block text-xs font-bold text-slate-300 uppercase mb-1.5">Kelas <span class="text-rose-400">*</span></label>
+          <select id="input-kelas" class="w-full px-4 py-3 rounded-xl bg-slate-900 border border-slate-700 text-white text-sm focus:outline-none focus:border-cyan-400">
+            <option value="">-- Pilih Kelas --</option>
+            <option value="7.1">7.1</option>
+            <option value="7.2">7.2</option>
+            <option value="7.3">7.3</option>
+            <option value="7.4">7.4</option>
+            <option value="7.5">7.5</option>
+            <option value="7.6">7.6</option>
+            <option value="7.7">7.7</option>
+            <option value="7.8">7.8</option>
+            <option value="7.9">7.9</option>
+            <option value="7.10">7.10</option>
+            <option value="7.11">7.11</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="input-absen" class="block text-xs font-bold text-slate-300 uppercase mb-1.5">Nomor Absen <span class="text-rose-400">*</span></label>
+          <input id="input-absen" type="number" min="1" max="50" placeholder="Contoh: 14" class="w-full px-4 py-3 rounded-xl bg-slate-900 border border-slate-700 text-white placeholder-slate-500 text-sm focus:outline-none focus:border-cyan-400" />
+        </div>
+
+        <div id="student-form-error" class="hidden p-3 rounded-xl bg-rose-500/15 border border-rose-400/40 text-rose-200 text-xs font-semibold">
+          ⚠️ Semua data (Nama, Kelas, dan Nomor Absen) wajib diisi!
+        </div>
+
+        <button type="submit" class="w-full py-4 rounded-2xl bg-gradient-to-r from-cyan-500 to-emerald-500 hover:from-cyan-400 hover:to-emerald-400 text-slate-950 font-extrabold text-base tracking-wide shadow-lg shadow-cyan-500/25 transition cursor-pointer mt-2">
+          START MISSION 🚀
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL 3: LOGIN MODE GURU -->
+  <div id="modal-teacher-login" class="hidden fixed inset-0 z-50 bg-slate-950/85 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="glass-panel rounded-3xl max-w-sm w-full p-6 sm:p-7 border border-purple-500/35 animate-pop-in">
+      <div class="flex items-center justify-between mb-3">
+        <span class="text-xs font-extrabold tracking-widest text-purple-400 uppercase">AKSES TERBATAS</span>
+        <button onclick="closeModal('modal-teacher-login')" class="w-8 h-8 rounded-full bg-slate-800 hover:bg-slate-700 text-slate-300 flex items-center justify-center font-bold">✕</button>
+      </div>
+      <h3 class="font-display text-xl font-extrabold text-white mb-1">👩‍🏫 Mode Guru</h3>
+      <p class="text-xs text-slate-400 mb-4">Masukkan kode akses guru untuk membuka rekap hasil peserta didik.</p>
+
+      <form onsubmit="handleTeacherLoginSubmit(event)" class="space-y-4">
+        <input id="input-teacher-code" type="password" inputmode="numeric" maxlength="10" placeholder="Masukkan kode akses..." class="w-full px-4 py-3 rounded-xl bg-slate-900 border border-slate-700 text-white text-center tracking-widest font-bold text-base focus:outline-none focus:border-purple-400" />
+
+        <div id="teacher-login-error" class="hidden p-2.5 rounded-xl bg-rose-500/15 border border-rose-400/40 text-rose-200 text-xs font-semibold text-center">
+          Kode akses tidak sesuai.
+        </div>
+
+        <button type="submit" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-purple-500 to-cyan-500 hover:from-purple-400 hover:to-cyan-400 text-slate-950 font-extrabold text-sm transition cursor-pointer">
+          MASUK DASHBOARD GURU
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL 4: DETAIL PESERTA (TEACHER DASHBOARD) -->
+  <div id="modal-student-detail" class="hidden fixed inset-0 z-50 bg-slate-950/85 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="glass-panel rounded-3xl max-w-lg w-full p-6 sm:p-8 border border-cyan-500/35 animate-pop-in max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between mb-4">
+        <h3 class="font-display text-xl font-extrabold text-cyan-300">📋 Detail Hasil Peserta</h3>
+        <button onclick="closeModal('modal-student-detail')" class="w-8 h-8 rounded-full bg-slate-800 hover:bg-slate-700 text-slate-300 flex items-center justify-center font-bold">✕</button>
+      </div>
+      <div id="student-detail-content" class="space-y-4 text-sm">
+      </div>
+      <button onclick="closeModal('modal-student-detail')" class="mt-6 w-full py-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-bold text-sm transition cursor-pointer">
+        TUTUP DETAIL
+      </button>
+    </div>
+  </div>
+
+  <!-- MODAL 5: KONFIRMASI RESET DATA GURU -->
+  <div id="modal-reset-confirm" class="hidden fixed inset-0 z-50 bg-slate-950/85 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="glass-panel rounded-3xl max-w-md w-full p-6 sm:p-7 border border-rose-500/40 animate-pop-in text-center">
+      <div class="text-4xl mb-3">⚠️</div>
+      <h3 class="font-display text-xl font-extrabold text-white mb-2">Konfirmasi Hapus Data</h3>
+      <p class="text-sm text-slate-300 mb-6">
+        Apakah Anda yakin ingin menghapus seluruh data peserta?
+      </p>
+      <div class="flex flex-col sm:flex-row gap-3">
+        <button onclick="executeResetAllData()" class="flex-1 py-3 rounded-xl bg-rose-600 hover:bg-rose-500 text-white font-extrabold text-sm transition cursor-pointer">
+          YA, HAPUS DATA
+        </button>
+        <button onclick="closeModal('modal-reset-confirm')" class="flex-1 py-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold text-sm transition cursor-pointer">
+          BATAL
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 6: KONFIRMASI KEMBALI KE HOME SAAT MISI AKTIF -->
+  <div id="modal-home-confirm" class="hidden fixed inset-0 z-50 bg-slate-950/85 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="glass-panel rounded-3xl max-w-md w-full p-6 sm:p-7 border border-amber-500/40 animate-pop-in text-center">
+      <div class="text-3xl mb-2">🏠</div>
+      <h3 class="font-display text-xl font-extrabold text-white mb-2">Kembali ke Halaman Utama?</h3>
+      <p class="text-sm text-slate-300 mb-6">
+        Progres misi yang belum selesai saat ini tidak akan tersimpan ke rekap akhir. Yakin ingin kembali ke Home?
+      </p>
+      <div class="flex flex-col sm:flex-row gap-3">
+        <button onclick="closeModal('modal-home-confirm'); goHome();" class="flex-1 py-3 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold text-sm transition cursor-pointer">
+          YA, KE HOME
+        </button>
+        <button onclick="closeModal('modal-home-confirm')" class="flex-1 py-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold text-sm transition cursor-pointer">
+          LANJUTKAN MISI
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       JAVASCRIPT: SOUND SYNTHESIZER, QUESTION BANK, GAME ENGINE
+       ========================================================= -->
+  <script>
+    /*************************************************************************
+     * 1. WEB AUDIO API SOUND SYNTHESIZER (OPT-IN, DEFAULT OFF)
+     *************************************************************************/
+    let soundEnabled = false;
+    let audioCtx = null;
+
+    function initAudio() {
+      if (!audioCtx) {
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        if (AudioContext) audioCtx = new AudioContext();
+      }
+      if (audioCtx && audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+    }
+
+    function toggleSound() {
+      soundEnabled = !soundEnabled;
+      if (soundEnabled) {
+        initAudio();
+        playSound('click');
+      }
+      document.querySelectorAll('.sound-toggle-btn').forEach(btn => {
+        const icon = btn.querySelector('.sound-icon');
+        const label = btn.querySelector('.sound-label');
+        if (icon) icon.textContent = soundEnabled ? '🔊' : '🔇';
+        if (label) label.textContent = soundEnabled ? 'SOUND ON' : 'SOUND OFF';
+        btn.classList.toggle('border-cyan-400/60', soundEnabled);
+        btn.classList.toggle('text-cyan-300', soundEnabled);
+      });
+    }
+
+    function playTone(freq, type, duration, delay = 0, vol = 0.12) {
+      if (!soundEnabled) return;
+      initAudio();
+      if (!audioCtx) return;
+
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = type;
+      osc.frequency.setValueAtTime(freq, audioCtx.currentTime + delay);
+
+      gain.gain.setValueAtTime(vol, audioCtx.currentTime + delay);
+      gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + delay + duration);
+
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+
+      osc.start(audioCtx.currentTime + delay);
+      osc.stop(audioCtx.currentTime + delay + duration);
+    }
+
+    function playSound(effect) {
+      if (!soundEnabled) return;
+      switch (effect) {
+        case 'click':
+          playTone(620, 'sine', 0.08, 0, 0.08);
+          break;
+        case 'correct':
+          playTone(523.25, 'triangle', 0.14, 0, 0.14);
+          playTone(659.25, 'triangle', 0.14, 0.09, 0.14);
+          playTone(783.99, 'triangle', 0.24, 0.18, 0.16);
+          break;
+        case 'wrong':
+          playTone(260, 'sawtooth', 0.18, 0, 0.10);
+          playTone(195, 'sawtooth', 0.28, 0.14, 0.10);
+          break;
+        case 'unlock':
+          playTone(440, 'sine', 0.12, 0, 0.12);
+          playTone(554.37, 'sine', 0.12, 0.1, 0.12);
+          playTone(659.25, 'sine', 0.14, 0.2, 0.12);
+          playTone(880, 'triangle', 0.3, 0.3, 0.15);
+          break;
+        case 'badge':
+          playTone(523.25, 'triangle', 0.14, 0, 0.14);
+          playTone(659.25, 'triangle', 0.14, 0.11, 0.14);
+          playTone(783.99, 'triangle', 0.14, 0.22, 0.14);
+          playTone(1046.5, 'triangle', 0.4, 0.33, 0.18);
+          break;
+        case 'victory':
+          [523.25, 659.25, 783.99, 1046.5, 783.99, 1046.5].forEach((f, idx) => {
+            playTone(f, 'triangle', idx === 5 ? 0.5 : 0.14, idx * 0.13, 0.16);
+          });
+          break;
+      }
+    }
+
+    /*************************************************************************
+     * 2. LIGHTWEIGHT CONFETTI PARTICLE ENGINE
+     *************************************************************************/
+    const confettiCanvas = document.getElementById('confetti-canvas');
+    const cCtx = confettiCanvas.getContext('2d');
+    let confettiParticles = [];
+    let confettiAnimId = null;
+
+    function resizeConfettiCanvas() {
+      confettiCanvas.width = window.innerWidth;
+      confettiCanvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resizeConfettiCanvas);
+    resizeConfettiCanvas();
+
+    function launchConfetti(count = 45) {
+      const colors = ['#22D3EE', '#34D399', '#A855F7', '#FBBF24', '#F472B6', '#38BDF8'];
+      for (let i = 0; i < count; i++) {
+        confettiParticles.push({
+          x: Math.random() * confettiCanvas.width,
+          y: -15 - Math.random() * 80,
+          w: 7 + Math.random() * 6,
+          h: 4 + Math.random() * 5,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          vx: (Math.random() - 0.5) * 4,
+          vy: 2.5 + Math.random() * 4.5,
+          rot: Math.random() * 360,
+          vRot: (Math.random() - 0.5) * 10
+        });
+      }
+      if (!confettiAnimId) updateConfetti();
+    }
+
+    function updateConfetti() {
+      cCtx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+      confettiParticles.forEach(p => {
+        p.x += p.vx;
+        p.y += p.vy;
+        p.rot += p.vRot;
+        cCtx.save();
+        cCtx.translate(p.x, p.y);
+        cCtx.rotate((p.rot * Math.PI) / 180);
+        cCtx.fillStyle = p.color;
+        cCtx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+        cCtx.restore();
+      });
+      confettiParticles = confettiParticles.filter(p => p.y < confettiCanvas.height + 20);
+      if (confettiParticles.length > 0) {
+        confettiAnimId = requestAnimationFrame(updateConfetti);
+      } else {
+        confettiAnimId = null;
+      }
+    }
+
+    /*************************************************************************
+     * 3. BANK 20 SOAL KONTEKSTUAL SMP KELAS 7 (10 LITERASI + 10 NUMERASI)
+     * Komposisi tiap misi: 3 Mudah, 4 Sedang, 3 Menantang
+     * Variasi tipe: mc, complex_mc, tf, short, match
+     *************************************************************************/
+    const QUESTIONS_BANK = {
+      1: [
+        // --- MISSION 1: LITERASI (10 SOAL) ---
+        {
+          id: 'L1',
+          difficulty: 'Mudah',
+          type: 'mc',
+          typeLabel: 'Pilihan Ganda',
+          stimulus: `<strong>Pengumuman OSIS SMP Nusantara:</strong><br>
+          “Dalam rangka memperingati Hari Bumi, seluruh siswa kelas 7 diharapkan membawa botol minum isi ulang (tumbler) sendiri mulai Senin, 22 April. Kantin sekolah tidak lagi menyediakan sedotan dan gelas plastik sekali pakai. Siswa yang membawa tumbler akan mendapatkan stempel poin ramah lingkungan di kartu literasi.”`,
+          prompt: 'Apa tujuan utama dari kebijakan OSIS dalam pengumuman tersebut?',
+          options: [
+            'A. Mewajibkan siswa membeli botol minum baru di kantin sekolah',
+            'B. Mengurangi penggunaan sampah plastik sekali pakai di lingkungan sekolah',
+            'C. Melarang seluruh siswa jajan di kantin pada hari Senin',
+            'D. Mengganti kartu pelajar dengan kartu literasi sekolah'
+          ],
+          correct: 1,
+          correctText: 'B. Mengurangi penggunaan sampah plastik sekali pakai di lingkungan sekolah',
+          explanation: 'Pengumuman menekankan penggunaan tumbler dan penghentian gelas/sedotan plastik sekali pakai untuk memperingati Hari Bumi (mengurangi sampah plastik).'
+        },
+        {
+          id: 'L2',
+          difficulty: 'Mudah',
+          type: 'tf',
+          typeLabel: 'Benar / Salah',
+          stimulus: `<strong>Poster Hemat Energi Kelas 7:</strong><br>
+          • Matikan lampu kelas saat cahaya matahari sudah terang.<br>
+          • Cabut kabel proyektor setelah pembelajaran selesai.<br>
+          • Tutup pintu kelas rapat saat pendingin ruangan (AC) menyala.`,
+          prompt: 'Pernyataan: “Membiarkan pintu kelas terbuka lebar saat AC menyala dapat membantu menghemat listrik karena udara segar masuk.” Apakah pernyataan ini Benar atau Salah?',
+          correct: false,
+          correctText: 'SALAH',
+          explanation: 'Pada poster tertulis tutup pintu rapat saat AC menyala. Pintu terbuka membuat kerja AC lebih berat dan boros listrik.'
+        },
+        {
+          id: 'L3',
+          difficulty: 'Mudah',
+          type: 'mc',
+          typeLabel: 'Pilihan Ganda',
+          stimulus: `<strong>Kutipan Cerita:</strong><br>
+          “Raka menatap tumpukan buku di meja belajarnya sambil menghela napas. Besok adalah batas pengumpulan resensi buku fiksi, sementara ia baru membaca setengah halaman. Alih-alih membuka ponselnya untuk bermain gim, Raka mematikan notifikasi gawai dan mulai mencatat ide pokok tiap bab.”`,
+          prompt: 'Sikap Raka yang paling menonjol berdasarkan kutipan cerita di atas adalah...',
+          options: [
+            'A. Mudah menyerah saat menghadapi tugas berat',
+            'B. Disiplin dan mampu mengendalikan diri dari gangguan',
+            'C. Suka menunda pekerjaan hingga detik terakhir',
+            'D. Lebih menyukai gim daripada membaca buku'
+          ],
+          correct: 1,
+          correctText: 'B. Disiplin dan mampu mengendalikan diri dari gangguan',
+          explanation: 'Raka memilih mematikan notifikasi ponsel dan fokus menyelesaikan resensi bukunya, menunjukkan pengendalian diri dan tanggung jawab.'
+        },
+        {
+          id: 'L4',
+          difficulty: 'Sedang',
+          type: 'complex_mc',
+          typeLabel: 'Pilihan Ganda Kompleks',
+          stimulus: `<strong>Infografis Jajanan Sehat Kantin:</strong><br>
+          1. Pilih makanan yang tertutup rapat agar terhindar dari debu dan lalat.<br>
+          2. Perhatikan tanggal kedaluwarsa pada kemasan minuman.<br>
+          3. Hindari jajanan dengan warna terlalu mencolok dan rasa pahit menyengat.<br>
+          4. Biasakan mencuci tangan dengan sabun sebelum makan.`,
+          prompt: 'Pilih <strong>2 pernyataan yang TEPAT</strong> sesuai isi infografis di atas!',
+          options: [
+            'Kemasan minuman tetap aman dikonsumsi meski melewati tanggal kedaluwarsa asalkan tertutup rapat.',
+            'Makanan yang dijual terbuka tanpa penutup berisiko terkontaminasi debu dan lalat.',
+            'Warna jajanan yang terlalu mencolok merupakan salah satu ciri yang perlu dihindari.',
+            'Mencuci tangan hanya diperlukan setelah selesai makan di kantin.'
+          ],
+          correct: [1, 2],
+          correctText: 'Pernyataan 2 dan Pernyataan 3',
+          explanation: 'Infografis menganjurkan memilih makanan tertutup (Pernyataan 2) dan menghindari jajanan berwarna terlalu mencolok (Pernyataan 3).'
+        },
+        {
+          id: 'L5',
+          difficulty: 'Sedang',
+          type: 'short',
+          typeLabel: 'Jawaban Singkat',
+          stimulus: `<strong>Teks Prosedur Membuat Kompos Daun:</strong><br>
+          “Kumpulkan daun kering di halaman sekolah, lalu cacah menjadi potongan kecil. Masukkan ke dalam tong komposter, siram sedikit larutan aktivator EM4, dan tutup rapat. Aduk campuran setiap seminggu sekali agar proses penguraian berjalan merata.”`,
+          prompt: 'Berdasarkan teks prosedur tersebut, setiap berapa hari sekali campuran kompos harus diaduk? (Tulis angkanya saja)',
+          correct: ['7', 'tujuh'],
+          correctText: '7 (7 hari / seminggu sekali)',
+          explanation: 'Teks menyebutkan “Aduk campuran setiap seminggu sekali”, dan 1 minggu sama dengan 7 hari.'
+        },
+        {
+          id: 'L6',
+          difficulty: 'Sedang',
+          type: 'match',
+          typeLabel: 'Menjodohkan',
+          stimulus: `<strong>Tabel Jenis Paragraf & Ciri Utamanya:</strong><br>
+          Kenali perbedaan tujuan penyampaian informasi pada setiap jenis teks berikut.`,
+          prompt: 'Pasangkan jenis teks di sebelah kiri dengan ciri/tujuannya yang tepat di sebelah kanan!',
+          pairs: [
+            { left: 'Teks Deskripsi', right: 'Menggambarkan objek secara rinci seolah pembaca melihat langsung' },
+            { left: 'Teks Prosedur', right: 'Menjelaskan langkah-langkah melakukan sesuatu secara berurutan' },
+            { left: 'Teks Persuasi', right: 'Mengajak atau membujuk pembaca untuk melakukan suatu tindakan' }
+          ],
+          optionsRight: [
+            'Menjelaskan langkah-langkah melakukan sesuatu secara berurutan',
+            'Mengajak atau membujuk pembaca untuk melakukan suatu tindakan',
+            'Menggambarkan objek secara rinci seolah pembaca melihat langsung'
+          ],
+          correctText: 'Deskripsi → Menggambarkan objek rinci; Prosedur → Langkah berurutan; Persuasi → Mengajak/membujuk',
+          explanation: 'Deskripsi melukiskan objek secara indrawi, Prosedur berisi urutan langkah, dan Persuasi bertujuan mengajak pembaca.'
+        },
+        {
+          id: 'L7',
+          difficulty: 'Sedang',
+          type: 'mc',
+          typeLabel: 'Pilihan Ganda',
+          stimulus: `<strong>Pesan Berantai di Grup Chat:</strong><br>
+          “URGENT!! Sebarkan ke 10 grup sekarang juga! Besok seluruh sekolah diliburkan karena akan ada badai meteor melintas di atas kota kita. Info dari teman tetangga yang katanya bekerja di stasiun luar angkasa!”`,
+          prompt: 'Langkah literasi digital paling bijak yang harus dilakukan siswa kelas 7 saat menerima pesan tersebut adalah...',
+          options: [
+            'A. Langsung meneruskan pesan ke grup kelas agar teman-teman bersiap libur',
+            'B. Memeriksa kebenaran informasi melalui situs resmi BMKG dan pengumuman resmi sekolah',
+            'C. Menghapus semua aplikasi pesan karena takut terjadi badai meteor',
+            'D. Mengubah isi pesan agar terdengar lebih meyakinkan sebelum dibagikan'
+          ],
+          correct: 1,
+          correctText: 'B. Memeriksa kebenaran informasi melalui situs resmi BMKG dan pengumuman resmi sekolah',
+          explanation: 'Pesan berantai tanpa sumber kredibel dan memaksa disebarkan adalah ciri hoaks. Verifikasi ke sumber resmi (BMKG & sekolah) adalah langkah literasi digital yang tepat.'
+        },
+        {
+          id: 'L8',
+          difficulty: 'Menantang',
+          type: 'complex_mc',
+          typeLabel: 'Pilihan Ganda Kompleks',
+          stimulus: `<strong>Data Peminjaman Buku Perpustakaan SMP (Bulan Oktober):</strong><br>
+          • Buku Fiksi (Novel Remaja & Cerpen): 145 eksemplar<br>
+          • Buku Pengetahuan Populer & Sains: 98 eksemplar<br>
+          • Biografi Tokoh Inspiratif: 52 eksemplar<br>
+          • Kamus & Ensiklopedia: 25 eksemplar`,
+          prompt: 'Berdasarkan data tersebut, pilih <strong>2 simpulan analisis yang PALING AKURAT</strong>!',
+          options: [
+            'Minat baca siswa terhadap buku fiksi lebih tinggi dibandingkan gabungan buku biografi dan ensiklopedia.',
+            'Buku pengetahuan populer adalah jenis buku yang paling sedikit diminati siswa pada bulan Oktober.',
+            'Selisih peminjaman antara buku fiksi dan buku sains adalah 47 eksemplar.',
+            'Total seluruh buku yang dipinjam di perpustakaan pada bulan Oktober berjumlah 300 eksemplar.'
+          ],
+          correct: [0, 2],
+          correctText: 'Pernyataan 1 dan Pernyataan 3',
+          explanation: 'Fiksi (145) > Biografi + Ensiklopedia (52 + 25 = 77), sehingga pernyataan 1 benar. Selisih Fiksi (145) - Sains (98) = 47 eksemplar (pernyataan 3 benar). Total sebenarnya 320 eksemplar.'
+        },
+        {
+          id: 'L9',
+          difficulty: 'Menantang',
+          type: 'mc',
+          typeLabel: 'Pilihan Ganda',
+          stimulus: `<strong>Dua Sudut Pandang Tentang Penggunaan Tablet di Kelas:</strong><br>
+          <em>Pendapat 1 (Nadia):</em> “Tablet mempermudah siswa mengakses buku digital interaktif, simulasi sains, dan menghemat penggunaan kertas.”<br>
+          <em>Pendapat 2 (Dimas):</em> “Tanpa pengawasan yang jelas, penggunaan tablet di kelas dapat mengalihkan fokus siswa ke media sosial atau permainan.”`,
+          prompt: 'Sintesis (kesimpulan jalan tengah) terbaik yang menggabungkan kedua pendapat di atas adalah...',
+          options: [
+            'A. Penggunaan tablet harus dilarang total di sekolah karena lebih banyak dampak buruknya',
+            'B. Tablet sebaiknya digunakan hanya untuk bermain gim setelah jam pelajaran usai',
+            'C. Tablet sangat bermanfaat untuk pembelajaran interaktif jika disertai aturan penggunaan dan pengawasan guru di kelas',
+            'D. Siswa tidak perlu lagi membaca buku cetak karena tablet sudah pasti membuat nilai tinggi'
+          ],
+          correct: 2,
+          correctText: 'C. Tablet sangat bermanfaat untuk pembelajaran interaktif jika disertai aturan penggunaan dan pengawasan guru di kelas',
+          explanation: 'Sintesis menggabungkan manfaat teknologi (Pendapat 1) sekaligus solusi atas risiko gangguan fokus (Pendapat 2).'
+        },
+        {
+          id: 'L10',
+          difficulty: 'Menantang',
+          type: 'match',
+          typeLabel: 'Menjodohkan',
+          stimulus: `<strong>Analisis Unsur Berita & Fakta Opini:</strong><br>
+          Dalam membaca artikel surat kabar, pembaca perlu membedakan fakta objektif, opini subjektif, dan unsur utama berita.`,
+          prompt: 'Jodohkan setiap kutipan kalimat di sebelah kiri dengan kategorinya yang tepat di sebelah kanan!',
+          pairs: [
+            { left: '“Upacara bendera hari Senin dimulai pukul 07.00 WIB di lapangan utama.”', right: 'Kalimat Fakta' },
+            { left: '“Menurut saya, taman baca sekolah akan jauh lebih nyaman jika ditambah kursi kayu.”', right: 'Kalimat Opini' },
+            { left: '“Siapa yang meresmikan program gerakan literasi sekolah pagi tadi?”', right: 'Unsur Berita (Who)' }
+          ],
+          optionsRight: [
+            'Kalimat Opini',
+            'Unsur Berita (Who)',
+            'Kalimat Fakta'
+          ],
+          correctText: 'Kutipan 1 → Kalimat Fakta; Kutipan 2 → Kalimat Opini; Kutipan 3 → Unsur Berita (Who)',
+          explanation: 'Waktu pelaksanaan upacara adalah fakta terukur; frasa “Menurut saya” menandai opini; kata tanya “Siapa” menanyakan unsur Who.'
+        }
+      ],
+
+      2: [
+        // --- MISSION 2: NUMERASI (10 SOAL) ---
+        {
+          id: 'N1',
+          difficulty: 'Mudah',
+          type: 'mc',
+          typeLabel: 'Pilihan Ganda',
+          stimulus: `<strong>Daftar Harga Menu Kantin Sehat:</strong><br>
+          • Nasi Soto Ayam: Rp12.000<br>
+          • Jus Jeruk Segar: Rp5.000<br>
+          • Roti Bakar Cokelat: Rp6.500`,
+          prompt: 'Dina membeli 1 porsi Nasi Soto Ayam dan 1 gelas Jus Jeruk Segar. Jika Dina membayar dengan selembar uang Rp20.000, berapa uang kembalian yang diterima Dina?',
+          options: [
+            'A. Rp2.000',
+            'B. Rp3.000',
+            'C. Rp3.500',
+            'D. Rp4.000'
+          ],
+          correct: 1,
+          correctText: 'B. Rp3.000',
+          explanation: 'Total belanja = Rp12.000 + Rp5.000 = Rp17.000. Kembalian = Rp20.000 - Rp17.000 = Rp3.000.'
+        },
+        {
+          id: 'N2',
+          difficulty: 'Mudah',
+          type: 'short',
+          typeLabel: 'Jawaban Singkat',
+          stimulus: `<strong>Pengamatan Suhu Ruangan Laboratorium IPA:</strong><br>
+          Suhu awal di dalam ruang penyimpanan bahan praktikum adalah <strong>18°C</strong>. Setelah pendingin khusus dinyalakan selama 1 jam, suhunya turun sebesar <strong>22°C</strong>.`,
+          prompt: 'Berapa derajat Celsius (°C) suhu ruangan tersebut sekarang? (Tulis angka termasuk tanda minus jika negatif)',
+          correct: ['-4', '-4°c', '-4 c'],
+          correctText: '-4 (atau -4°C)',
+          explanation: 'Suhu akhir = 18°C - 22°C = -4°C.'
+        },
+        {
+          id: 'N3',
+          difficulty: 'Mudah',
+          type: 'tf',
+          typeLabel: 'Benar / Salah',
+          stimulus: `<strong>Jadwal Latihan Ekstrakurikuler Futsal:</strong><br>
+          Tim futsal kelas 7 mulai berlatih pukul <strong>15.15 WIB</strong> dan selesai pada pukul <strong>16.45 WIB</strong>.`,
+          prompt: 'Pernyataan: “Durasi latihan futsal tim kelas 7 tersebut adalah 90 menit.” Apakah pernyataan ini Benar atau Salah?',
+          correct: true,
+          correctText: 'BENAR',
+          explanation: 'Dari pukul 15.15 ke 16.45 adalah 1 jam 30 menit = 60 + 30 = 90 menit.'
+        },
+        {
+          id: 'N4',
+          difficulty: 'Sedang',
+          type: 'mc',
+          typeLabel: 'Pilihan Ganda',
+          stimulus: `<strong>Promo Toko Alat Tulis “Cerdas”:</strong><br>
+          Harga normal 1 paket buku tulis (isi 10 buku) adalah <strong>Rp40.000</strong>. Menjelang tahun ajaran baru, toko memberikan <strong>diskon sebesar 25%</strong>.`,
+          prompt: 'Berapa harga yang harus dibayar siswa untuk membeli 1 paket buku tulis setelah mendapat diskon?',
+          options: [
+            'A. Rp10.000',
+            'B. Rp25.000',
+            'C. Rp30.000',
+            'D. Rp35.000'
+          ],
+          correct: 2,
+          correctText: 'C. Rp30.000',
+          explanation: 'Besar diskon = 25% × Rp40.000 = Rp10.000. Harga bayar = Rp40.000 - Rp10.000 = Rp30.000.'
+        },
+        {
+          id: 'N5',
+          difficulty: 'Sedang',
+          type: 'complex_mc',
+          typeLabel: 'Pilihan Ganda Kompleks',
+          stimulus: `<strong>Perbandingan Resep Minuman Sari Lemon:</strong><br>
+          Untuk membuat <strong>4 gelas</strong> sari lemon segar dibutuhkan:<br>
+          • 120 ml air perasan lemon<br>
+          • 80 gram gula pasir<br>
+          • 800 ml air matang`,
+          prompt: 'Jika kelas 7.2 ingin membuat <strong>10 gelas</strong> sari lemon dengan takaran rasa yang sama persis, pilih <strong>2 pernyataan takaran yang BENAR</strong>!',
+          options: [
+            'Air perasan lemon yang dibutuhkan adalah 300 ml.',
+            'Gula pasir yang dibutuhkan adalah 160 gram.',
+            'Air matang yang dibutuhkan adalah 2.000 ml (2 liter).',
+            'Air perasan lemon yang dibutuhkan adalah 240 ml.'
+          ],
+          correct: [0, 2],
+          correctText: 'Pernyataan 1 dan Pernyataan 3',
+          explanation: 'Faktor pengali = 10 / 4 = 2,5 kali. Lemon = 120 × 2,5 = 300 ml (benar). Gula = 80 × 2,5 = 200 g. Air matang = 800 × 2,5 = 2.000 ml (benar).'
+        },
+        {
+          id: 'N6',
+          difficulty: 'Sedang',
+          type: 'short',
+          typeLabel: 'Jawaban Singkat',
+          stimulus: `<strong>Denah Lapangan Upacara Sekolah:</strong><br>
+          Pada denah sekolah dengan skala <strong>1 : 500</strong>, panjang lapangan upacara digambarkan sepanjang <strong>8 cm</strong>.`,
+          prompt: 'Berapa <strong>meter</strong> panjang lapangan upacara sekolah yang sebenarnya? (Tulis angkanya saja)',
+          correct: ['40', '40m', '40 meter'],
+          correctText: '40 (40 meter)',
+          explanation: 'Panjang sebenarnya = 8 cm × 500 = 4.000 cm = 40 meter.'
+        },
+        {
+          id: 'N7',
+          difficulty: 'Sedang',
+          type: 'match',
+          typeLabel: 'Menjodohkan',
+          stimulus: `<strong>Konversi Bentuk Pecahan, Desimal, dan Persen dalam Laporan Keuangan Kelas:</strong><br>
+          Bendahara kelas mencatat alokasi dana kas kelas dalam berbagai bentuk bilangan.`,
+          prompt: 'Pasangkan nilai pecahan di sebelah kiri dengan bentuk persen atau desimal yang senilai di sebelah kanan!',
+          pairs: [
+            { left: '3/4 bagian dana untuk perlengkapan kelas', right: '75%' },
+            { left: '1/5 bagian dana untuk kas darurat', right: '0,20' },
+            { left: '1/8 bagian dana untuk dekorasi mading', right: '12,5%' }
+          ],
+          optionsRight: [
+            '12,5%',
+            '75%',
+            '0,20'
+          ],
+          correctText: '3/4 → 75%; 1/5 → 0,20; 1/8 → 12,5%',
+          explanation: '3/4 = 0,75 = 75%; 1/5 = 0,20; dan 1/8 = 0,125 = 12,5%.'
+        },
+        {
+          id: 'N8',
+          difficulty: 'Menantang',
+          type: 'mc',
+          typeLabel: 'Pilihan Ganda',
+          stimulus: `<strong>Proyek Taman Kelas berbentuk Persegi Panjang:</strong><br>
+          Siswa kelas 7 membuat taman bunga berbentuk persegi panjang dengan ukuran panjang <strong>6 meter</strong> dan lebar <strong>4 meter</strong>. Di sekeliling tepi taman akan dipasang batu bata hias. Harga pemasangan batu bata hias adalah <strong>Rp15.000 per meter</strong>.`,
+          prompt: 'Berapa total biaya yang diperlukan untuk memasang batu bata hias di seluruh keliling taman tersebut?',
+          options: [
+            'A. Rp150.000',
+            'B. Rp300.000',
+            'C. Rp360.000',
+            'D. Rp450.000'
+          ],
+          correct: 1,
+          correctText: 'B. Rp300.000',
+          explanation: 'Keliling persegi panjang = 2 × (6 + 4) = 2 × 10 = 20 meter. Total biaya = 20 × Rp15.000 = Rp300.000.'
+        },
+        {
+          id: 'N9',
+          difficulty: 'Menantang',
+          type: 'complex_mc',
+          typeLabel: 'Pilihan Ganda Kompleks',
+          stimulus: `<strong>Data Nilai Ulangan Harian Matematika 5 Siswa Kelompok Belajar:</strong><br>
+          Andi = 80, Bela = 90, Ciko = 75, Dara = 85, Eka = 90.`,
+          prompt: 'Pilih <strong>2 pernyataan statistika sederhana yang TEPAT</strong> dari data nilai kelompok belajar tersebut!',
+          options: [
+            'Rata-rata (mean) nilai kelima siswa tersebut adalah 84.',
+            'Nilai yang paling sering muncul (modus) adalah 85.',
+            'Selisih antara nilai tertinggi dan nilai terendah (jangkauan) adalah 15.',
+            'Jika satu siswa baru bergabung dengan nilai 90, rata-rata kelompok menjadi 86.'
+          ],
+          correct: [0, 2],
+          correctText: 'Pernyataan 1 dan Pernyataan 3',
+          explanation: 'Total nilai = 80+90+75+85+90 = 420; Mean = 420 / 5 = 84 (Benar). Jangkauan = 90 - 75 = 15 (Benar). Modus adalah 90, dan jika ditambah 90 maka rata-ratanya 510/6 = 85.'
+        },
+        {
+          id: 'N10',
+          difficulty: 'Menantang',
+          type: 'mc',
+          typeLabel: 'Pilihan Ganda',
+          stimulus: `<strong>Tantangan Tabungan Target Sepeda:</strong><br>
+          Bima memiliki tabungan awal sebesar <strong>Rp150.000</strong>. Mulai minggu depan, ia berkomitmen menabung secara rutin sebesar <strong>Rp25.000 setiap minggu</strong> untuk membeli helm dan perlengkapan sepeda seharga <strong>Rp400.000</strong>.`,
+          prompt: 'Minimal berapa minggu Bima harus menabung agar uangnya cukup untuk membeli perlengkapan tersebut?',
+          options: [
+            'A. 8 minggu',
+            'B. 9 minggu',
+            'C. 10 minggu',
+            'D. 16 minggu'
+          ],
+          correct: 2,
+          correctText: 'C. 10 minggu',
+          explanation: 'Kekurangan dana = Rp400.000 - Rp150.000 = Rp250.000. Lama menabung = Rp250.000 / Rp25.000 = 10 minggu.'
+        }
+      ]
+    };
+
+    const MICROCOPIES = [
+      'Challenge accepted!',
+      'Think smart!',
+      'Good move!',
+      'Keep going!',
+      'Almost there!',
+      'You can do it!',
+      'Focus & conquer!'
+    ];
+
+    /*************************************************************************
+     * 4. GAME STATE & STORAGE MANAGEMENT
+     *************************************************************************/
+    const STORAGE_KEY = 'mission_master_litnum_results_v1';
+
+    let gameState = {
+      student: { name: '', className: '', absen: '' },
+      score: 0,
+      energy: 5,
+      currentMission: 1, // 1 or 2
+      questionIndex: 0, // 0 to 9
+      mission1Unlocked: true,
+      mission1Completed: false,
+      mission2Unlocked: false,
+      mission2Completed: false,
+      missionStats: {
+        1: { correct: 0, wrong: 0, points: 0 },
+        2: { correct: 0, wrong: 0, points: 0 }
+      },
+      answerHistory: [], // stores { mission, qObj, userAnswerText, isCorrect }
+      questionSubmitted: false
+    };
+
+    function resetGameState(keepStudent = false) {
+      const prevStudent = { ...gameState.student };
+      gameState = {
+        student: keepStudent ? prevStudent : { name: '', className: '', absen: '' },
+        score: 0,
+        energy: 5,
+        currentMission: 1,
+        questionIndex: 0,
+        mission1Unlocked: true,
+        mission1Completed: false,
+        mission2Unlocked: false,
+        mission2Completed: false,
+        missionStats: {
+          1: { correct: 0, wrong: 0, points: 0 },
+          2: { correct: 0, wrong: 0, points: 0 }
+        },
+        answerHistory: [],
+        questionSubmitted: false
+      };
+    }
+
+    function getSavedResults() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        return raw ? JSON.parse(raw) : [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function saveResultToLocalStorage(record) {
+      try {
+        const list = getSavedResults();
+        list.push(record);
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+      } catch (e) {
+        console.error('Gagal menyimpan ke localStorage:', e);
+      }
+    }
+
+    /*************************************************************************
+     * 5. NAVIGATION & MODAL HELPERS
+     *************************************************************************/
+    function showView(viewId) {
+      ['view-home', 'view-map', 'view-mission', 'view-mission-result', 'view-final-result', 'view-teacher'].forEach(id => {
+        document.getElementById(id).classList.add('hidden');
+      });
+      document.getElementById(viewId).classList.remove('hidden');
+
+      const hud = document.getElementById('game-hud');
+      if (['view-map', 'view-mission', 'view-mission-result'].includes(viewId)) {
+        hud.classList.remove('hidden');
+      } else {
+        hud.classList.add('hidden');
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function openModal(modalId) {
+      playSound('click');
+      document.getElementById(modalId).classList.remove('hidden');
+    }
+
+    function closeModal(modalId) {
+      playSound('click');
+      document.getElementById(modalId).classList.add('hidden');
+    }
+
+    function goHome() {
+      playSound('click');
+      showView('view-home');
+    }
+
+    function confirmGoHome() {
+      openModal('modal-home-confirm');
+    }
+
+    /*************************************************************************
+     * 6. HUD UPDATER
+     *************************************************************************/
+    function updateHUD(animateScore = false, animateEnergy = false) {
+      const totalAnswered = gameState.answerHistory.length;
+      const totalCorrect = gameState.missionStats[1].correct + gameState.missionStats[2].correct;
+      const accuracy = totalAnswered > 0 ? Math.round((totalCorrect / totalAnswered) * 100) : 0;
+
+      document.getElementById('hud-student-info').textContent =
+        `${gameState.student.name} • Kelas ${gameState.student.className} (Absen ${gameState.student.absen})`;
+
+      const scoreEl = document.getElementById('hud-score');
+      scoreEl.textContent = gameState.score;
+      if (animateScore) {
+        scoreEl.classList.remove('animate-score-bump');
+        void scoreEl.offsetWidth;
+        scoreEl.classList.add('animate-score-bump');
+      }
+
+      const activeMissionNum = gameState.mission1Completed ? 2 : 1;
+      document.getElementById('hud-mission').textContent = `${activeMissionNum}/2`;
+      document.getElementById('hud-question').textContent = `${totalAnswered}/20`;
+      document.getElementById('hud-accuracy').textContent = `${accuracy}%`;
+
+      // Render 5 hearts (filled red vs empty dark)
+      const energyEl = document.getElementById('hud-energy');
+      let heartsHTML = '';
+      for (let i = 1; i <= 5; i++) {
+        heartsHTML += i <= gameState.energy ? '❤️' : '🖤';
+      }
+      energyEl.textContent = heartsHTML;
+      if (animateEnergy) {
+        energyEl.classList.remove('animate-energy-drop');
+        void energyEl.offsetWidth;
+        energyEl.classList.add('animate-energy-drop');
+      }
+    }
+
+    /*************************************************************************
+     * 7. STUDENT REGISTRATION & MISSION MAP
+     *************************************************************************/
+    function openStudentModal() {
+      document.getElementById('student-form-error').classList.add('hidden');
+      openModal('modal-student-form');
+      setTimeout(() => document.getElementById('input-nama').focus(), 100);
+    }
+
+    function handleStartMissionSubmit(e) {
+      e.preventDefault();
+      const nama = document.getElementById('input-nama').value.trim();
+      const kelas = document.getElementById('input-kelas').value.trim();
+      const absen = document.getElementById('input-absen').value.trim();
+      const errEl = document.getElementById('student-form-error');
+
+      if (!nama || !kelas || !absen) {
+        playSound('wrong');
+        errEl.classList.remove('hidden');
+        return;
+      }
+
+      errEl.classList.add('hidden');
+      resetGameState(false);
+      gameState.student = { name: nama, className: kelas, absen: absen };
+
+      closeModal('modal-student-form');
+      playSound('unlock');
+      renderMissionMap();
+      showView('view-map');
+    }
+
+    function renderMissionMap() {
+      updateHUD();
+
+      const card1 = document.getElementById('map-card-1');
+      const icon1 = document.getElementById('map-icon-1');
+      const badge1 = document.getElementById('map-status-badge-1');
+      const btn1 = document.getElementById('btn-start-m1');
+      const meta1 = document.getElementById('map-m1-meta');
+
+      const card2 = document.getElementById('map-card-2');
+      const icon2 = document.getElementById('map-icon-2');
+      const badge2 = document.getElementById('map-status-badge-2');
+      const btn2 = document.getElementById('btn-start-m2');
+      const meta2 = document.getElementById('map-m2-meta');
+      const line = document.getElementById('map-connector-line');
+
+      // Mission 1 Styling
+      if (gameState.mission1Completed) {
+        card1.className = 'w-full glass-panel rounded-3xl p-6 sm:p-7 border-2 border-emerald-400/60 transition-all relative z-10';
+        icon1.className = 'w-14 h-14 rounded-2xl bg-emerald-500/20 border border-emerald-400/50 flex items-center justify-center text-2xl shrink-0 text-emerald-300 font-extrabold';
+        icon1.textContent = '✓';
+        badge1.className = 'px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-400/40';
+        badge1.textContent = 'SELESAI ✓';
+        meta1.innerHTML = `Badge Diraih: <span class="text-emerald-300 font-bold">🚀 MASTER LITERASI</span> (${gameState.missionStats[1].points} Poin)`;
+        btn1.disabled = true;
+        btn1.className = 'w-full sm:w-auto px-5 py-2.5 rounded-xl bg-emerald-500/20 text-emerald-300 border border-emerald-400/30 font-bold text-xs cursor-default';
+        btn1.textContent = '✓ MISSION 01 SELESAI';
+      } else {
+        card1.className = 'w-full glass-panel rounded-3xl p-6 sm:p-7 border-2 border-cyan-400/70 animate-mission-active transition-all relative z-10';
+        icon1.className = 'w-14 h-14 rounded-2xl bg-cyan-500/20 border border-cyan-400/40 flex items-center justify-center text-2xl shrink-0';
+        icon1.textContent = '🚩';
+        badge1.className = 'px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-cyan-500/20 text-cyan-200 border border-cyan-400/30';
+        badge1.textContent = 'AKTIF • SIAP DITEMPUH';
+        meta1.innerHTML = `Reward Badge: <span class="text-cyan-300 font-semibold">🚀 MASTER LITERASI</span>`;
+        btn1.disabled = false;
+        btn1.className = 'w-full sm:w-auto px-6 py-3 rounded-xl bg-gradient-to-r from-cyan-500 to-sky-500 hover:from-cyan-400 hover:to-sky-400 text-slate-950 font-extrabold text-sm shadow-lg shadow-cyan-500/25 transition cursor-pointer';
+        btn1.textContent = 'MULAI MISSION 01 🚀';
+      }
+
+      // Connector & Mission 2 Styling
+      if (gameState.mission2Unlocked) {
+        line.setAttribute('stroke', '#22D3EE');
+        line.classList.add('path-animated');
+
+        card2.className = 'w-full glass-panel rounded-3xl p-6 sm:p-7 border-2 border-purple-400/75 animate-mission-active transition-all relative z-10';
+        icon2.className = 'w-14 h-14 rounded-2xl bg-purple-500/20 border border-purple-400/50 flex items-center justify-center text-2xl shrink-0';
+        icon2.textContent = '🚩';
+        badge2.className = 'px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-purple-500/20 text-purple-200 border border-purple-400/40';
+        badge2.textContent = 'TERBUKA • FINAL MISSION';
+        meta2.innerHTML = `Reward Badge: <span class="text-amber-300 font-semibold">🏅 MASTER NUMERASI</span>`;
+        btn2.disabled = false;
+        btn2.className = 'w-full sm:w-auto px-6 py-3 rounded-xl bg-gradient-to-r from-purple-500 to-cyan-500 hover:from-purple-400 hover:to-cyan-400 text-slate-950 font-extrabold text-sm shadow-lg shadow-purple-500/25 transition cursor-pointer';
+        btn2.textContent = 'MULAI MISSION 02 🚀';
+
+        document.getElementById('map-subtitle').textContent =
+          'Final mission terbuka! Taklukkan Mission 02 untuk menyandang gelar MISSION MASTER.';
+      } else {
+        line.setAttribute('stroke', '#334155');
+        line.classList.remove('path-animated');
+
+        card2.className = 'w-full glass-panel rounded-3xl p-6 sm:p-7 border-2 border-slate-800 opacity-85 transition-all relative z-10';
+        icon2.className = 'w-14 h-14 rounded-2xl bg-slate-800/90 border border-slate-700 flex items-center justify-center text-2xl shrink-0';
+        icon2.textContent = '🔒';
+        badge2.className = 'px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-slate-800 text-slate-400 border border-slate-700';
+        badge2.textContent = 'TERKUNCI';
+        btn2.disabled = true;
+        btn2.className = 'w-full sm:w-auto px-6 py-3 rounded-xl bg-slate-800 text-slate-500 font-extrabold text-sm border border-slate-700 cursor-not-allowed transition';
+        btn2.textContent = '🔒 SELESAIKAN M1 DULU';
+      }
+    }
+
+    /*************************************************************************
+     * 8. GAMEPLAY ENGINE (RENDER QUESTION, VALIDATE, FEEDBACK, PROGRESSION)
+     *************************************************************************/
+    function startMission(missionNum) {
+      if (missionNum === 2 && !gameState.mission2Unlocked) return;
+      playSound('click');
+      gameState.currentMission = missionNum;
+      gameState.questionIndex = 0;
+      renderCurrentQuestion();
+      showView('view-mission');
+    }
+
+    function renderCurrentQuestion() {
+      gameState.questionSubmitted = false;
+      const mNum = gameState.currentMission;
+      const idx = gameState.questionIndex;
+      const q = QUESTIONS_BANK[mNum][idx];
+
+      // Header Info
+      document.getElementById('q-mission-title').textContent =
+        mNum === 1 ? 'MISSION 01 — LITERASI' : 'MISSION 02 — NUMERASI';
+
+      const stageName = mNum === 1 ? '“STARTER”' : '“FINAL MISSION”';
+      const micro = idx === 9 ? 'Almost there! Tantangan terakhir misi ini!' : MICROCOPIES[idx % MICROCOPIES.length];
+      document.getElementById('q-mission-subtitle').innerHTML =
+        `${stageName} • <span class="text-emerald-300 font-semibold">${micro}</span>`;
+
+      // Difficulty Tag
+      const diffEl = document.getElementById('q-difficulty-badge');
+      diffEl.textContent = q.difficulty;
+      if (q.difficulty === 'Mudah') {
+        diffEl.className = 'px-2.5 py-1 rounded-lg text-xs font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30';
+      } else if (q.difficulty === 'Sedang') {
+        diffEl.className = 'px-2.5 py-1 rounded-lg text-xs font-bold bg-amber-500/20 text-amber-300 border border-amber-500/30';
+      } else {
+        diffEl.className = 'px-2.5 py-1 rounded-lg text-xs font-bold bg-rose-500/20 text-rose-300 border border-rose-500/30';
+      }
+
+      document.getElementById('q-type-badge').textContent = q.typeLabel;
+
+      // Progress Bar
+      const qNumDisplay = idx + 1;
+      const pct = qNumDisplay * 10;
+      document.getElementById('q-progress-label').textContent = `Progress: Soal ${qNumDisplay}/10`;
+      document.getElementById('q-progress-percent').textContent = `${pct}%`;
+      document.getElementById('q-progress-bar').style.width = `${pct}%`;
+
+      // Challenge Number
+      document.getElementById('q-challenge-number').textContent =
+        `CHALLENGE #${String(qNumDisplay).padStart(2, '0')}`;
+
+      // Stimulus
+      const stimBox = document.getElementById('q-stimulus-box');
+      if (q.stimulus) {
+        stimBox.innerHTML = q.stimulus;
+        stimBox.classList.remove('hidden');
+      } else {
+        stimBox.classList.add('hidden');
+      }
+
+      // Prompt
+      document.getElementById('q-prompt').innerHTML = q.prompt;
+
+      // Answer Area
+      const area = document.getElementById('q-answer-area');
+      area.innerHTML = '';
+
+      if (q.type === 'mc') {
+        q.options.forEach((opt, i) => {
+          const label = document.createElement('label');
+          label.className = 'mc-option flex items-start gap-3.5 p-4 rounded-2xl bg-slate-900/85 hover:bg-slate-800/90 border border-slate-700/80 cursor-pointer transition select-none';
+          label.innerHTML = `
+            <input type="radio" name="mc-choice" value="${i}" class="mt-1 w-4 h-4 accent-cyan-400 cursor-pointer" />
+            <span class="text-sm sm:text-base text-slate-100 leading-snug">${opt}</span>
+          `;
+          label.addEventListener('click', () => {
+            if (gameState.questionSubmitted) return;
+            playSound('click');
+            document.querySelectorAll('.mc-option').forEach(el => {
+              el.classList.remove('border-cyan-400', 'bg-cyan-950/35');
+            });
+            label.classList.add('border-cyan-400', 'bg-cyan-950/35');
+          });
+          area.appendChild(label);
+        });
+      } else if (q.type === 'complex_mc') {
+        const hint = document.createElement('div');
+        hint.className = 'text-xs text-cyan-300 font-semibold mb-1';
+        hint.textContent = '☑️ Centang 2 pernyataan yang paling tepat:';
+        area.appendChild(hint);
+
+        q.options.forEach((opt, i) => {
+          const label = document.createElement('label');
+          label.className = 'cmc-option flex items-start gap-3.5 p-4 rounded-2xl bg-slate-900/85 hover:bg-slate-800/90 border border-slate-700/80 cursor-pointer transition select-none';
+          label.innerHTML = `
+            <input type="checkbox" name="cmc-choice" value="${i}" class="mt-1 w-4 h-4 rounded accent-cyan-400 cursor-pointer" />
+            <span class="text-sm sm:text-base text-slate-100 leading-snug">${opt}</span>
+          `;
+          label.addEventListener('change', (ev) => {
+            if (gameState.questionSubmitted) return;
+            playSound('click');
+            label.classList.toggle('border-cyan-400', ev.target.checked);
+            label.classList.toggle('bg-cyan-950/35', ev.target.checked);
+          });
+          area.appendChild(label);
+        });
+      } else if (q.type === 'tf') {
+        const grid = document.createElement('div');
+        grid.className = 'grid grid-cols-1 sm:grid-cols-2 gap-3.5';
+        grid.innerHTML = `
+          <label class="tf-option flex items-center justify-center gap-2.5 p-5 rounded-2xl bg-slate-900/85 hover:bg-slate-800 border-2 border-slate-700 cursor-pointer transition font-extrabold text-base text-emerald-300">
+            <input type="radio" name="tf-choice" value="true" class="w-4 h-4 accent-emerald-400" />
+            <span>✓ BENAR</span>
+          </label>
+          <label class="tf-option flex items-center justify-center gap-2.5 p-5 rounded-2xl bg-slate-900/85 hover:bg-slate-800 border-2 border-slate-700 cursor-pointer transition font-extrabold text-base text-rose-300">
+            <input type="radio" name="tf-choice" value="false" class="w-4 h-4 accent-rose-400" />
+            <span>✕ SALAH</span>
+          </label>
+        `;
+        grid.querySelectorAll('.tf-option').forEach(el => {
+          el.addEventListener('click', () => {
+            if (gameState.questionSubmitted) return;
+            playSound('click');
+            grid.querySelectorAll('.tf-option').forEach(x => x.classList.remove('border-cyan-400', 'bg-cyan-950/35'));
+            el.classList.add('border-cyan-400', 'bg-cyan-950/35');
+          });
+        });
+        area.appendChild(grid);
+      } else if (q.type === 'short') {
+        area.innerHTML = `
+          <div class="p-4 rounded-2xl bg-slate-900/85 border border-slate-700">
+            <label for="short-answer-input" class="block text-xs font-bold text-cyan-300 uppercase mb-2">Ketik Jawaban Singkatmu:</label>
+            <input id="short-answer-input" type="text" autocomplete="off" placeholder="Tulis jawabanmu di sini..." class="w-full px-4 py-3.5 rounded-xl bg-slate-950 border border-slate-600 text-white text-base font-bold focus:outline-none focus:border-cyan-400" />
+          </div>
+        `;
+      } else if (q.type === 'match') {
+        const hint = document.createElement('div');
+        hint.className = 'text-xs text-cyan-300 font-semibold mb-1';
+        hint.textContent = '🔗 Pilih pasangan yang sesuai untuk setiap pernyataan di bawah ini:';
+        area.appendChild(hint);
+
+        q.pairs.forEach((pair, pIdx) => {
+          const row = document.createElement('div');
+          row.className = 'p-4 rounded-2xl bg-slate-900/85 border border-slate-700/90 flex flex-col sm:flex-row sm:items-center justify-between gap-3';
+
+          let optionsHTML = `<option value="">-- Pilih Pasangan --</option>`;
+          q.optionsRight.forEach(optR => {
+            optionsHTML += `<option value="${optR}">${optR}</option>`;
+          });
+
+          row.innerHTML = `
+            <div class="text-sm font-semibold text-white sm:w-1/2">${pIdx + 1}. ${pair.left}</div>
+            <div class="sm:w-1/2">
+              <select id="match-select-${pIdx}" class="w-full px-3 py-2.5 rounded-xl bg-slate-950 border border-slate-600 text-xs sm:text-sm text-cyan-200 font-medium focus:outline-none focus:border-cyan-400">
+                ${optionsHTML}
+              </select>
+            </div>
+          `;
+          area.appendChild(row);
+        });
+      }
+
+      // Reset Controls Visibility
+      document.getElementById('q-inline-warning').classList.add('hidden');
+      document.getElementById('q-submit-wrapper').classList.remove('hidden');
+      document.getElementById('q-feedback-panel').classList.add('hidden');
+    }
+
+    function submitCurrentAnswer() {
+      if (gameState.questionSubmitted) return;
+
+      const mNum = gameState.currentMission;
+      const idx = gameState.questionIndex;
+      const q = QUESTIONS_BANK[mNum][idx];
+      const warnEl = document.getElementById('q-inline-warning');
+
+      let isCorrect = false;
+      let userAnswerText = '';
+
+      // 1. Extract & Validate User Input
+      if (q.type === 'mc') {
+        const selected = document.querySelector('input[name="mc-choice"]:checked');
+        if (!selected) {
+          warnEl.classList.remove('hidden');
+          playSound('wrong');
+          return;
+        }
+        const chosenIdx = parseInt(selected.value, 10);
+        isCorrect = chosenIdx === q.correct;
+        userAnswerText = q.options[chosenIdx];
+      } else if (q.type === 'complex_mc') {
+        const checked = Array.from(document.querySelectorAll('input[name="cmc-choice"]:checked')).map(el => parseInt(el.value, 10));
+        if (checked.length === 0) {
+          warnEl.classList.remove('hidden');
+          playSound('wrong');
+          return;
+        }
+        checked.sort((a, b) => a - b);
+        const expected = [...q.correct].sort((a, b) => a - b);
+        isCorrect = checked.length === expected.length && checked.every((v, i) => v === expected[i]);
+        userAnswerText = checked.map(i => q.options[i]).join('; ');
+      } else if (q.type === 'tf') {
+        const selected = document.querySelector('input[name="tf-choice"]:checked');
+        if (!selected) {
+          warnEl.classList.remove('hidden');
+          playSound('wrong');
+          return;
+        }
+        const val = selected.value === 'true';
+        isCorrect = val === q.correct;
+        userAnswerText = val ? 'BENAR' : 'SALAH';
+      } else if (q.type === 'short') {
+        const raw = document.getElementById('short-answer-input').value.trim();
+        if (!raw) {
+          warnEl.classList.remove('hidden');
+          playSound('wrong');
+          return;
+        }
+        const normalized = raw.toLowerCase().replace(/\s+/g, ' ');
+        isCorrect = q.correct.some(ans => ans.toLowerCase() === normalized);
+        userAnswerText = raw;
+      } else if (q.type === 'match') {
+        const userPairs = [];
+        for (let i = 0; i < q.pairs.length; i++) {
+          const val = document.getElementById(`match-select-${i}`).value;
+          if (!val) {
+            warnEl.classList.remove('hidden');
+            playSound('wrong');
+            return;
+          }
+          userPairs.push(val);
+        }
+        isCorrect = q.pairs.every((pair, i) => pair.right === userPairs[i]);
+        userAnswerText = q.pairs.map((p, i) => `${p.left} → ${userPairs[i]}`).join(' | ');
+      }
+
+      // Lock Inputs
+      warnEl.classList.add('hidden');
+      gameState.questionSubmitted = true;
+      document.querySelectorAll('#q-answer-area input, #q-answer-area select').forEach(el => {
+        el.disabled = true;
+      });
+
+      // 2. Update Score, Energy, & History
+      if (isCorrect) {
+        gameState.score += 5;
+        gameState.missionStats[mNum].correct += 1;
+        gameState.missionStats[mNum].points += 5;
+        playSound('correct');
+        launchConfetti(42);
+      } else {
+        gameState.missionStats[mNum].wrong += 1;
+        if (gameState.energy > 0) {
+          gameState.energy -= 1;
+        }
+        playSound('wrong');
+        const qCard = document.getElementById('question-card');
+        qCard.classList.remove('animate-shake');
+        void qCard.offsetWidth;
+        qCard.classList.add('animate-shake');
+      }
+
+      gameState.answerHistory.push({
+        mission: mNum,
+        qId: q.id,
+        prompt: q.prompt,
+        userAnswerText,
+        correctText: q.correctText,
+        explanation: q.explanation,
+        isCorrect
+      });
+
+      updateHUD(isCorrect, !isCorrect);
+
+      // 3. Render Immediate Feedback Panel
+      document.getElementById('q-submit-wrapper').classList.add('hidden');
+      const fbPanel = document.getElementById('q-feedback-panel');
+      const fbBanner = document.getElementById('feedback-banner');
+      const fbTitle = document.getElementById('feedback-title');
+      const fbXp = document.getElementById('feedback-xp');
+      const fbSub = document.getElementById('feedback-subtitle');
+      const fbCorrectAns = document.getElementById('feedback-correct-answer');
+      const fbExpText = document.getElementById('feedback-explanation-text');
+      const zeroNotice = document.getElementById('zero-energy-notice');
+
+      if (isCorrect) {
+        fbBanner.className = 'p-4 sm:p-5 rounded-2xl border border-emerald-400/50 bg-emerald-500/15 mb-4';
+        fbTitle.className = 'font-display text-lg sm:text-xl font-extrabold text-emerald-300';
+        fbTitle.textContent = '🎉 CORRECT!';
+        fbXp.className = 'px-3 py-1 rounded-full text-xs sm:text-sm font-extrabold bg-emerald-400 text-slate-950';
+        fbXp.textContent = '+5 POINT / +5 XP';
+        fbSub.className = 'text-sm font-medium text-emerald-100';
+        fbSub.textContent = 'Jawabanmu tepat! Pertahankan fokusmu!';
+        zeroNotice.classList.add('hidden');
+      } else {
+        fbBanner.className = 'p-4 sm:p-5 rounded-2xl border border-rose-400/50 bg-rose-500/15 mb-4';
+        fbTitle.className = 'font-display text-lg sm:text-xl font-extrabold text-rose-300';
+        fbTitle.textContent = 'TRY AGAIN!';
+        fbXp.className = 'px-3 py-1 rounded-full text-xs sm:text-sm font-extrabold bg-rose-500/30 text-rose-200 border border-rose-400/40';
+        fbXp.textContent = '0 POINT / 0 XP';
+        fbSub.className = 'text-sm font-medium text-rose-100';
+        fbSub.textContent = 'Belum tepat, mari pelajari pembahasannya agar semakin paham!';
+
+        if (gameState.energy === 0) {
+          zeroNotice.classList.remove('hidden');
+        } else {
+          zeroNotice.classList.add('hidden');
+        }
+      }
+
+      fbCorrectAns.innerHTML = `✅ Jawaban yang benar adalah: <span class="text-white">${q.correctText}</span>`;
+      fbExpText.innerHTML = `💡 <strong>Pembahasan:</strong> ${q.explanation}`;
+
+      const nextBtn = document.getElementById('btn-next-question');
+      nextBtn.textContent = idx === 9 ? 'SELESAIKAN MISSION 🎯' : 'LANJUT SOAL →';
+
+      fbPanel.classList.remove('hidden');
+    }
+
+    function nextQuestion() {
+      playSound('click');
+      if (gameState.questionIndex < 9) {
+        gameState.questionIndex += 1;
+        renderCurrentQuestion();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      } else {
+        completeCurrentMission();
+      }
+    }
+
+    function completeCurrentMission() {
+      const mNum = gameState.currentMission;
+      const mStats = gameState.missionStats[mNum];
+      const totalAnswered = gameState.answerHistory.length;
+      const totalCorrect = gameState.missionStats[1].correct + gameState.missionStats[2].correct;
+      const overallAcc = totalAnswered > 0 ? Math.round((totalCorrect / totalAnswered) * 100) : 0;
+
+      if (mNum === 1) {
+        gameState.mission1Completed = true;
+        gameState.mission2Unlocked = true;
+        document.getElementById('mr-subtitle').textContent =
+          'Hebat! Mission 01 (Literasi) tuntas. Gerbang Mission 02 (Numerasi) telah terbuka!';
+        document.getElementById('mr-badge').textContent = '🚀 MASTER LITERASI';
+        document.getElementById('btn-continue-mission').textContent = 'CONTINUE MISSION → (KE PETA MISI)';
+      } else {
+        gameState.mission2Completed = true;
+        document.getElementById('mr-subtitle').textContent =
+          'Fantastis! Seluruh tantangan Mission 02 (Numerasi) telah kamu taklukkan!';
+        document.getElementById('mr-badge').textContent = '🏅 MASTER NUMERASI';
+        document.getElementById('btn-continue-mission').textContent = 'LIHAT HASIL AKHIR 🏆';
+      }
+
+      document.getElementById('mr-correct').textContent = mStats.correct;
+      document.getElementById('mr-wrong').textContent = mStats.wrong;
+      document.getElementById('mr-mission-points').textContent = `+${mStats.points}`;
+      document.getElementById('mr-total-points').textContent = gameState.score;
+      document.getElementById('mr-accuracy').textContent = `${overallAcc}%`;
+
+      playSound('badge');
+      launchConfetti(60);
+      updateHUD();
+      showView('view-mission-result');
+    }
+
+    function continueAfterMission() {
+      if (gameState.currentMission === 1) {
+        playSound('unlock');
+        renderMissionMap();
+        showView('view-map');
+      } else {
+        finalizeGameAndSave();
+      }
+    }
+
+    /*************************************************************************
+     * 9. FINAL RESULT, RANKING & SAVE TO LOCALSTORAGE
+     *************************************************************************/
+    function getRankDetails(accuracy) {
+      if (accuracy >= 90) {
+        return {
+          title: '🏆 LEGENDARY MASTER',
+          message: 'Luar biasa! Ketelitian dan daya nalar Literasi-Numerasimu berada di level tertinggi!'
+        };
+      } else if (accuracy >= 80) {
+        return {
+          title: '👑 ELITE MASTER',
+          message: 'Sangat membanggakan! Kamu menguasai hampir seluruh tantangan dengan sangat baik!'
+        };
+      } else if (accuracy >= 70) {
+        return {
+          title: '🥇 RISING MASTER',
+          message: 'Kerja bagus! Pemahamanmu sudah kuat dan terus melesat menuju puncak!'
+        };
+      } else if (accuracy >= 60) {
+        return {
+          title: '⭐ SMART EXPLORER',
+          message: 'Langkah awal yang baik! Terus berlatih membaca informasi dan berhitung teliti ya!'
+        };
+      } else {
+        return {
+          title: '🚀 KEEP TRAINING',
+          message: 'Semangat! Setiap tantangan adalah latihan berharga—coba lagi untuk meraih skor lebih tinggi!'
+        };
+      }
+    }
+
+    function finalizeGameAndSave() {
+      const totalCorrect = gameState.missionStats[1].correct + gameState.missionStats[2].correct;
+      const totalWrong = gameState.missionStats[1].wrong + gameState.missionStats[2].wrong;
+      const accuracy = Math.round((totalCorrect / 20) * 100);
+      const rank = getRankDetails(accuracy);
+
+      document.getElementById('final-rank-title').textContent = rank.title;
+      document.getElementById('final-rank-message').textContent = rank.message;
+      document.getElementById('final-name').textContent = gameState.student.name;
+      document.getElementById('final-class').textContent = gameState.student.className;
+      document.getElementById('final-absen').textContent = gameState.student.absen;
+      document.getElementById('final-correct').textContent = totalCorrect;
+      document.getElementById('final-wrong').textContent = totalWrong;
+      document.getElementById('final-score').textContent = `${gameState.score} / 100`;
+      document.getElementById('final-accuracy').textContent = `${accuracy}%`;
+
+      // Build review list
+      buildDetailedReviewList();
+      document.getElementById('final-review-section').classList.add('hidden');
+
+      // Persist to localStorage
+      const now = new Date();
+      const timestamp = now.toLocaleString('id-ID', {
+        day: '2-digit', month: '2-digit', year: 'numeric',
+        hour: '2-digit', minute: '2-digit'
+      });
+
+      saveResultToLocalStorage({
+        id: 'RES-' + Date.now(),
+        nama: gameState.student.name,
+        kelas: gameState.student.className,
+        absen: gameState.student.absen,
+        skor: gameState.score,
+        benar: totalCorrect,
+        salah: totalWrong,
+        accuracy: accuracy,
+        missionSelesai: '2/2',
+        m1Done: true,
+        m2Done: true,
+        m1Stats: { ...gameState.missionStats[1] },
+        m2Stats: { ...gameState.missionStats[2] },
+        rank: rank.title,
+        waktu: timestamp,
+        createdAt: Date.now()
+      });
+
+      playSound('victory');
+      launchConfetti(90);
+      showView('view-final-result');
+    }
+
+    function buildDetailedReviewList() {
+      const container = document.getElementById('final-review-list');
+      container.innerHTML = '';
+
+      gameState.answerHistory.forEach((item, index) => {
+        const card = document.createElement('div');
+        card.className = `p-4 rounded-2xl border ${item.isCorrect ? 'bg-emerald-950/20 border-emerald-500/30' : 'bg-rose-950/20 border-rose-500/30'}`;
+        card.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+            <span class="text-xs font-extrabold uppercase tracking-wider ${item.mission === 1 ? 'text-cyan-400' : 'text-purple-400'}">
+              Mission 0${item.mission} • Soal #${index + 1}
+            </span>
+            <span class="px-2.5 py-0.5 rounded-full text-xs font-bold ${item.isCorrect ? 'bg-emerald-500/20 text-emerald-300' : 'bg-rose-500/20 text-rose-300'}">
+              ${item.isCorrect ? '✓ BENAR (+5)' : '✕ SALAH (0)'}
+            </span>
+          </div>
+          <div class="text-sm font-bold text-white mb-2">${item.prompt}</div>
+          <div class="text-xs text-slate-300 space-y-1">
+            <div>Jawabanmu: <span class="font-semibold ${item.isCorrect ? 'text-emerald-300' : 'text-rose-300'}">${item.userAnswerText}</span></div>
+            ${!item.isCorrect ? `<div>Kunci Jawaban: <span class="font-semibold text-emerald-300">${item.correctText}</span></div>` : ''}
+            <div class="text-slate-400 pt-1">💡 ${item.explanation}</div>
+          </div>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    function toggleDetailedReview() {
+      playSound('click');
+      const sec = document.getElementById('final-review-section');
+      sec.classList.toggle('hidden');
+      if (!sec.classList.contains('hidden')) {
+        sec.scrollIntoView({ behavior: 'smooth' });
+      }
+    }
+
+    function replayGame() {
+      playSound('unlock');
+      resetGameState(true);
+      renderMissionMap();
+      showView('view-map');
+    }
+
+    /*************************************************************************
+     * 10. TEACHER DASHBOARD (PIN 1234, FILTER, SORT, DETAIL, CSV, RESET)
+     *************************************************************************/
+    function openTeacherLogin() {
+      document.getElementById('input-teacher-code').value = '';
+      document.getElementById('teacher-login-error').classList.add('hidden');
+      openModal('modal-teacher-login');
+      setTimeout(() => document.getElementById('input-teacher-code').focus(), 100);
+    }
+
+    function handleTeacherLoginSubmit(e) {
+      e.preventDefault();
+      const code = document.getElementById('input-teacher-code').value.trim();
+      const errEl = document.getElementById('teacher-login-error');
+
+      if (code === '1234') {
+        errEl.classList.add('hidden');
+        closeModal('modal-teacher-login');
+        playSound('unlock');
+        renderTeacherDashboard();
+        showView('view-teacher');
+      } else {
+        playSound('wrong');
+        errEl.classList.remove('hidden');
+      }
+    }
+
+    function renderTeacherDashboard() {
+      const results = getSavedResults();
+      const totalStudents = results.length;
+
+      let avgScore = 0;
+      let avgAcc = 0;
+      let totalMissionsDone = 0;
+
+      if (totalStudents > 0) {
+        const sumScore = results.reduce((acc, r) => acc + (Number(r.skor) || 0), 0);
+        const sumAcc = results.reduce((acc, r) => acc + (Number(r.accuracy) || 0), 0);
+        avgScore = Math.round(sumScore / totalStudents);
+        avgAcc = Math.round(sumAcc / totalStudents);
+        totalMissionsDone = results.reduce((acc, r) => acc + ((r.m1Done ? 1 : 0) + (r.m2Done ? 1 : 0)), 0);
+      }
+
+      document.getElementById('td-total-students').textContent = totalStudents;
+      document.getElementById('td-avg-score').textContent = avgScore;
+      document.getElementById('td-avg-accuracy').textContent = `${avgAcc}%`;
+      document.getElementById('td-total-missions').textContent = totalMissionsDone;
+
+      renderTeacherTable();
+    }
+
+    function getFilteredSortedResults() {
+      const results = getSavedResults();
+      const query = document.getElementById('td-search').value.trim().toLowerCase();
+      const classFilter = document.getElementById('td-filter-class').value;
+      const sortBy = document.getElementById('td-sort').value;
+
+      let filtered = results.filter(item => {
+        const matchQuery =
+          !query ||
+          item.nama.toLowerCase().includes(query) ||
+          String(item.absen).toLowerCase().includes(query);
+        const matchClass = classFilter === 'ALL' || item.kelas === classFilter;
+        return matchQuery && matchClass;
+      });
+
+      filtered.sort((a, b) => {
+        if (sortBy === 'score-desc') return b.skor - a.skor;
+        if (sortBy === 'score-asc') return a.skor - b.skor;
+        if (sortBy === 'acc-desc') return b.accuracy - a.accuracy;
+        if (sortBy === 'acc-asc') return a.accuracy - b.accuracy;
+        return (b.createdAt || 0) - (a.createdAt || 0);
+      });
+
+      return filtered;
+    }
+
+    function renderTeacherTable() {
+      const list = getFilteredSortedResults();
+      const tbody = document.getElementById('td-table-body');
+      document.getElementById('td-showing-count').textContent = `${list.length} data ditampilkan`;
+
+      if (list.length === 0) {
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="9" class="py-10 px-4 text-center text-slate-400">
+              Belum ada data hasil peserta yang sesuai filter.
+            </td>
+          </tr>
+        `;
+        return;
+      }
+
+      tbody.innerHTML = '';
+      list.forEach((item, idx) => {
+        const tr = document.createElement('tr');
+        tr.className = 'hover:bg-slate-800/60 transition';
+        tr.innerHTML = `
+          <td class="py-3.5 px-4 text-slate-400 font-medium">${idx + 1}</td>
+          <td class="py-3.5 px-4">
+            <button onclick="openStudentDetail('${item.id}')" class="font-bold text-cyan-300 hover:text-cyan-200 underline decoration-cyan-500/40 underline-offset-4 text-left cursor-pointer">
+              ${escapeHTML(item.nama)}
+            </button>
+          </td>
+          <td class="py-3.5 px-4 font-semibold text-slate-200">${escapeHTML(item.kelas)}</td>
+          <td class="py-3.5 px-4 text-slate-300">${escapeHTML(String(item.absen))}</td>
+          <td class="py-3.5 px-4 font-extrabold text-cyan-300">${item.skor}</td>
+          <td class="py-3.5 px-4 font-bold text-emerald-400">${item.benar}</td>
+          <td class="py-3.5 px-4 font-bold text-rose-400">${item.salah}</td>
+          <td class="py-3.5 px-4">
+            <span class="px-2.5 py-0.5 rounded-full text-xs font-extrabold ${item.accuracy >= 80 ? 'bg-emerald-500/20 text-emerald-300' : item.accuracy >= 60 ? 'bg-amber-500/20 text-amber-300' : 'bg-rose-500/20 text-rose-300'}">
+              ${item.accuracy}%
+            </span>
+          </td>
+          <td class="py-3.5 px-4 font-bold text-purple-300">${item.missionSelesai || '2/2'}</td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    function openStudentDetail(recordId) {
+      const results = getSavedResults();
+      const item = results.find(r => r.id === recordId);
+      if (!item) return;
+
+      const m1Info = item.m1Stats ? `${item.m1Stats.correct}/10 Benar (${item.m1Stats.points} Poin)` : 'Selesai';
+      const m2Info = item.m2Stats ? `${item.m2Stats.correct}/10 Benar (${item.m2Stats.points} Poin)` : 'Selesai';
+
+      document.getElementById('student-detail-content').innerHTML = `
+        <div class="p-4 rounded-2xl bg-slate-900/90 border border-slate-800 space-y-2.5">
+          <div class="flex justify-between border-b border-slate-800 pb-1.5">
+            <span class="text-slate-400">Nama Peserta:</span>
+            <span class="font-bold text-white">${escapeHTML(item.nama)}</span>
+          </div>
+          <div class="flex justify-between border-b border-slate-800 pb-1.5">
+            <span class="text-slate-400">Kelas / Absen:</span>
+            <span class="font-bold text-cyan-300">Kelas ${escapeHTML(item.kelas)} • No. ${escapeHTML(String(item.absen))}</span>
+          </div>
+          <div class="flex justify-between border-b border-slate-800 pb-1.5">
+            <span class="text-slate-400">Total Skor:</span>
+            <span class="font-extrabold text-cyan-300">${item.skor} Poin</span>
+          </div>
+          <div class="flex justify-between border-b border-slate-800 pb-1.5">
+            <span class="text-slate-400">Accuracy:</span>
+            <span class="font-extrabold text-amber-300">${item.accuracy}%</span>
+          </div>
+          <div class="flex justify-between border-b border-slate-800 pb-1.5">
+            <span class="text-slate-400">Jumlah Benar / Salah:</span>
+            <span><strong class="text-emerald-400">${item.benar} Benar</strong> / <strong class="text-rose-400">${item.salah} Salah</strong></span>
+          </div>
+          <div class="flex justify-between border-b border-slate-800 pb-1.5">
+            <span class="text-slate-400">Gelar Pencapaian:</span>
+            <span class="font-bold text-amber-300">${item.rank || '-'}</span>
+          </div>
+          <div class="flex justify-between">
+            <span class="text-slate-400">Waktu Selesai:</span>
+            <span class="text-slate-300 text-xs">${item.waktu || '-'}</span>
+          </div>
+        </div>
+
+        <div class="p-4 rounded-2xl bg-slate-900/90 border border-slate-800">
+          <div class="text-xs font-extrabold tracking-wider text-purple-300 uppercase mb-3">PROGRESS MISSION</div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <div class="p-3 rounded-xl bg-emerald-500/15 border border-emerald-400/30">
+              <div class="font-extrabold text-emerald-300 text-xs">M1 ✓ — LITERASI</div>
+              <div class="text-xs text-slate-300 mt-1">${m1Info}</div>
+            </div>
+            <div class="p-3 rounded-xl bg-emerald-500/15 border border-emerald-400/30">
+              <div class="font-extrabold text-emerald-300 text-xs">M2 ✓ — NUMERASI</div>
+              <div class="text-xs text-slate-300 mt-1">${m2Info}</div>
+            </div>
+          </div>
+        </div>
+      `;
+
+      openModal('modal-student-detail');
+    }
+
+    function executeResetAllData() {
+      playSound('wrong');
+      localStorage.removeItem(STORAGE_KEY);
+      closeModal('modal-reset-confirm');
+      renderTeacherDashboard();
+    }
+
+    function exportResultsCSV() {
+      playSound('click');
+      const list = getFilteredSortedResults();
+      const headers = ['No', 'Nama', 'Kelas', 'Absen', 'Skor', 'Benar', 'Salah', 'Accuracy (%)', 'Mission', 'Gelar', 'Waktu Selesai'];
+      const rows = list.map((item, idx) => [
+        idx + 1,
+        `"${String(item.nama).replace(/"/g, '""')}"`,
+        `"${item.kelas}"`,
+        item.absen,
+        item.skor,
+        item.benar,
+        item.salah,
+        item.accuracy,
+        `"${item.missionSelesai || '2/2'}"`,
+        `"${item.rank || ''}"`,
+        `"${item.waktu || ''}"`
+      ]);
+
+      const csvContent = '\uFEFF' + [headers.join(','), ...rows.map(r => r.join(','))].join('\n');
+      const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = url;
+      link.setAttribute('download', `Rekap_MISSION_MASTER_LITNUM_${new Date().toISOString().slice(0, 10)}.csv`);
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      URL.revokeObjectURL(url);
+    }
+
+    function escapeHTML(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+  </script>
+</body>
+</html>
